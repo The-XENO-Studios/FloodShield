@@ -16,6 +16,7 @@ import {
   HemisphereLight,
   LinearFilter,
   type Material,
+  MOUSE,
   Mesh,
   MeshBasicMaterial,
   MeshLambertMaterial,
@@ -438,9 +439,11 @@ export async function createLiveMap(
   ctl.target.copy(AT);
   const home = Math.atan2(CAM.x - AT.x, CAM.z - AT.z);
   Object.assign(ctl, {
-    enableDamping: true, dampingFactor: 0.07, rotateSpeed: 0.45, enableZoom: false, enablePan: false,
+    enableDamping: true, dampingFactor: 0.07, rotateSpeed: 0.45, enableZoom: false, screenSpacePanning: false,
     minPolarAngle: 0.45, maxPolarAngle: 1.12, minAzimuthAngle: home - 1.1, maxAzimuthAngle: home + 1.1,
   });
+  // left-drag moves the map, right-drag (or Shift + drag) turns it
+  ctl.mouseButtons = { LEFT: MOUSE.PAN, MIDDLE: null, RIGHT: MOUSE.ROTATE };
   canvas.style.touchAction = "pan-y";
   ctl.update();
   camera.updateMatrixWorld();
@@ -547,8 +550,13 @@ export async function createLiveMap(
       return [((v.x + 1) / 2) * W, ((1 - v.y) / 2) * H];
     }));
   };
+  // keep the view on the map: past these limits its edge would show
+  const stay = new Vector3();
   const loop = () => {
     ctl.update();
+    stay.set(clamp(ctl.target.x, -1350, 1350), 0, clamp(ctl.target.z, -800, 800)).sub(ctl.target);
+    ctl.target.add(stay);
+    camera.position.add(stay);
     draw();
     raf = --frames > 0 ? requestAnimationFrame(loop) : 0;
   };
