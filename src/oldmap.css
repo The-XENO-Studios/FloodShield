@@ -1,0 +1,18 @@
+@import "./base.css";
+@font-face{font-family:Galada;src:url(../node_modules/@fontsource/galada/files/galada-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Galada;src:url(../node_modules/@fontsource/galada/files/galada-bengali-400-normal.woff2) format("woff2");unicode-range:U+0980-09FF,U+200C-200D}
+:root{--ink:#231a12;--tl:196px}
+body{background:#2b241c}
+.edge{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 80% at 52% 46%,rgba(35,26,18,0) 55%,rgba(35,26,18,.72) 100%)}
+header{left:40px;right:40px;top:26px;padding:12px 30px;background:#d9cdb3;border-radius:40px}
+.card{position:absolute;left:40px;bottom:calc(var(--tl) + 30px);width:560px;background:#e4dac3;padding:34px 38px 34px;border-radius:26px}
+h1{font-family:Galada;font-weight:400;font-size:52px;line-height:1.08;letter-spacing:0}
+p{margin-top:16px;font-size:20px}.actions{margin-top:20px}.btn{background:#231a12;color:#f3ead6;padding:14px 26px 11px}
+.tl{position:absolute;left:0;right:0;bottom:0;height:var(--tl);background:#d9cdb3;padding:0 56px 0 320px}
+.lane{position:relative;height:13px;margin-top:19px;border-radius:8px;background:#b9aa8c}.lane b{position:absolute;right:calc(100% + 24px);top:-6px;white-space:nowrap;font-size:19px;font-weight:600}
+.lane.a{margin-top:50px}.lane button,.lane i{position:absolute;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;border:3px solid #231a12;background:#e4dac3;padding:0}.lane button{cursor:pointer;width:30px;height:30px;margin:-15px}.lane button[aria-pressed=true]{background:#3f51e6}
+.lane .bar{position:absolute;top:0;bottom:0;background:#3f51e6;border-radius:8px}.dry .bar{opacity:.2}
+.scale span{position:absolute;top:13px;transform:translateX(-50%);font-size:18px;font-weight:600;white-space:nowrap}.scale{position:absolute;left:320px;right:56px;top:0}
+.note{position:absolute;left:56px;bottom:10px}
+#pins button{width:0;height:0}#pins u{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(120,150,255,.75),0 0 50px 34px rgba(80,110,255,.55)}.dry #pins u{box-shadow:0 0 0 4px #231a12}
+#pins span{position:absolute;left:28px;top:-22px;font:34px/1 Galada;color:#fff;white-space:nowrap;text-shadow:0 2px 0 #1b2352,0 0 12px #1b2352,0 0 4px #1b2352}

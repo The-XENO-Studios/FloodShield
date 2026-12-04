@@ -1,0 +1,12 @@
+// node build.mjs [name ...]  -> self-contained HTML in hero-designs/
+import { build } from 'esbuild'; import fs from 'node:fs';
+const badge = fs.readFileSync('assets/badge.svg', 'utf8');
+const T = { hero1: ['hero-1', 'Rising water'], hero2: ['hero-2', 'Feni flood map'], hero3: ['3d-original-feni', 'Feni in 3D'], mist: ['3d-a-monsoon-mist', 'Monsoon mist'], oldmap: ['3d-b-old-ink-map', 'Old ink map'], village: ['3d-c-village', 'Living village'], kantha: ['3d-d-nakshi-kantha', 'Nakshi kantha'], atelier: ['3d-kantha-atelier', 'Kantha atelier'], night: ['3d-night-kantha', 'Night kantha'], model: ['3d-e-architect-model', 'Architect model'] };
+const parts = { badge, head: `<header><a class="brand" href="#">${badge}FloodShield</a><nav><a href="#how">How it works</a><a href="#banks">For banks</a><a href="#insurers">For insurers</a></nav><button class="lang" lang="bn">বাংলা</button></header>`,
+  h1: '<h1>When the field floods, the farmer gets paid.</h1>', p: '<p>FloodShield adds flood cover to farm loans. When satellites see the field under water, the payout starts by itself.</p>', actions: '<div class="actions"><a class="btn" href="#demo">See the demo</a><a class="plain" href="#how">How it works</a></div>',
+  dates: '<div class="time" role="group" aria-label="Date"><button data-l="0">16 August</button><button data-l="1" aria-pressed="true">28 August</button></div>', credit: 'Map © OpenStreetMap contributors. Flood: Copernicus Sentinel-1, Feni 2024, simple test.' };
+for (const n of process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(T)) {
+  const r = await build({ entryPoints: [`src/${n}.js`], bundle: true, minify: true, format: 'iife', write: false, outdir: 'x', loader: { '.png': 'dataurl', '.jpg': 'dataurl', '.woff2': 'dataurl', '.woff': 'dataurl', '.json': 'json' } });
+  const get = (e) => r.outputFiles.find((f) => f.path.endsWith(e)).text; let html = fs.readFileSync(`src/${n}.html`, 'utf8').replace(/\{\{(\w+)\}\}/g, (_, k) => parts[k]);
+  fs.writeFileSync(`hero-designs/${T[n][0]}.html`, `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FloodShield: ${T[n][1]}</title><style>${get('.css')}</style></head><body>${html}<script>${get('.js').replaceAll('</script', '<\\/script')}</script></body></html>`);
+}

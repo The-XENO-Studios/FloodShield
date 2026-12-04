@@ -1,0 +1,13 @@
+@import "./base.css";
+:root{--ink:#fff}
+body{background:#b7cdd2}
+.sky{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#234f63 0,rgba(35,79,99,.93) 22%,rgba(35,79,99,0) 47%)}
+header{justify-content:space-between}.brand{position:absolute;left:50%;transform:translateX(-50%);margin:0}nav{margin-right:auto}
+.copy{position:absolute;left:0;right:0;top:118px;text-align:center;pointer-events:none}.copy a{pointer-events:auto}
+h1{font-size:clamp(42px,4.5vw,86px);white-space:nowrap}
+p{margin:16px auto 0;max-width:none;font-size:22px}.actions{justify-content:center;margin-top:20px}
+.btn{background:#fff;color:#1d4253}
+.time{position:absolute;left:50%;bottom:66px;transform:translateX(-50%);background:#fff;color:#1d4253;border-radius:40px;padding:6px;font-size:21px}.time button{border-radius:40px;padding:12px 26px 9px}.time button[aria-pressed=true]{background:#4453f2;color:#fff}
+.note{position:absolute;left:0;right:0;bottom:20px;text-align:center;text-shadow:0 1px 4px #17333f,0 0 2px #17333f}
+#pins button{width:62px;height:62px;margin:-62px 0 0 -31px;color:#1d4253}#pins svg{width:100%;filter:drop-shadow(0 6px 5px rgba(10,30,40,.45))}
+#pins span{display:none;position:absolute;left:70px;top:8px;background:#fff;padding:9px 17px 6px;border-radius:6px;white-space:nowrap;text-align:left;font-size:21px;line-height:1.15}#pins .on span,#pins button:hover span{display:block}#pins i{display:block;font-style:normal;color:#3340d6;font-weight:650}#pins i::before{content:"Payout started"}.dry #pins i::before{content:"Dry"}

@@ -1,0 +1,20 @@
+@font-face{font-family:Anek;src:url(../node_modules/@fontsource-variable/anek-latin/files/anek-latin-latin-standard-normal.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%}
+@font-face{font-family:Anek;src:url(../node_modules/@fontsource-variable/anek-bangla/files/anek-bangla-bengali-standard-normal.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;unicode-range:U+0980-09FF,U+200C-200D}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:Anek,sans-serif;font-size:21px;line-height:1.4;color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}
+.hero{position:relative;width:100vw;height:100vh;min-height:640px;overflow:hidden}
+.hero>canvas,.hero>.map{position:absolute;inset:0;width:100%;height:100%}
+header{position:absolute;z-index:5;left:0;right:0;top:0;display:flex;align-items:center;gap:44px;padding:30px 56px}
+.brand{display:flex;align-items:center;gap:14px;font-weight:700;font-size:30px;font-stretch:88%;letter-spacing:-.01em;color:inherit;text-decoration:none;margin-right:auto}
+.brand svg{width:44px;height:44px;display:block}
+nav{display:flex;gap:38px}nav a,.lang{color:inherit;text-decoration:none;font-weight:500;background:none;border:0;font:inherit;font-weight:500;cursor:pointer;padding:6px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+h1{margin:0;font-weight:750;font-stretch:78%;line-height:.9;letter-spacing:-.022em;text-wrap:balance}
+p{margin:0;max-width:30em;text-wrap:pretty}
+.btn{display:inline-block;padding:17px 30px 15px;font:inherit;font-weight:650;font-size:22px;text-decoration:none;border:0;border-radius:6px;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.actions{display:flex;gap:26px;align-items:center;margin-top:30px}.plain{color:inherit;font-weight:600;text-underline-offset:6px}
+.note{font-size:15px;line-height:1.35}
+@media(max-width:900px){nav{display:none}header{padding:20px}}/* .pins-base */ #pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}#pins button{position:absolute;left:0;top:0;padding:0;border:0;background:none;font:inherit;cursor:pointer;pointer-events:auto;transition:opacity .25s}
+#c{touch-action:none;cursor:grab}#c:active{cursor:grabbing}
+.time{display:inline-flex}.time button{font:inherit;font-weight:650;cursor:pointer;border:0;background:none;color:inherit}

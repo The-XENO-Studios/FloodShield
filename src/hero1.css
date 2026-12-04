@@ -1,0 +1,13 @@
+@import "./base.css";
+:root{--ink:#14181a;--flood:#4a57f5;--sky:#dfe6e7}
+body{background:var(--sky)}
+.h1 h1{position:absolute;left:56px;top:142px;width:9em;font-size:clamp(52px,7.1vw,140px);color:var(--ink)}
+.under{position:absolute;left:56px;bottom:54px;color:#fff;width:640px;font-size:25px;line-height:1.36}
+.under .btn{background:#fff;color:#1c2686}
+.sms{position:absolute;right:56px;top:24%;background:#fff;color:var(--ink);padding:18px 26px 15px;border-radius:20px 20px 20px 4px;box-shadow:0 14px 34px rgba(20,30,60,.16);transition:opacity .35s,transform .35s}
+.sms b{display:block;font-size:31px;line-height:1.1;font-stretch:88%}.sms span{font-size:20px;color:#4b5563}
+.sms.off{opacity:0;transform:translateY(14px)}
+.gauge{position:absolute;right:56px;top:64.5%;bottom:54px;width:64px;color:#fff;font-weight:650;display:block;background:#20298f;border-radius:10px}
+.gauge span{position:absolute;left:0;right:0;top:14px;text-align:center;font-size:19px;line-height:1}
+.gauge input{position:absolute;left:20px;top:44px;height:calc(100% - 60px);width:24px;margin:0;writing-mode:vertical-lr;direction:rtl;accent-color:#fff;cursor:ns-resize}
+.h1 .note{position:absolute;right:144px;bottom:56px;color:#dfe3ff}

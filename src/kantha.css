@@ -1,0 +1,9 @@
+@import "./base.css";
+:root{--ink:#5b1029}
+body{background:#f3b229}
+h1{position:absolute;left:56px;right:56px;top:104px;font-size:min(6.6vw,138px);font-weight:800;font-stretch:75%;white-space:nowrap;letter-spacing:-.03em;pointer-events:none}
+.foot{position:absolute;left:0;right:0;bottom:0;background:#5b1029;color:#fff3da;display:flex;align-items:center;gap:48px;padding:22px 56px 46px}
+.foot p{font-size:22px;max-width:33em;margin-right:auto}.actions{margin:0;white-space:nowrap}.btn{background:#f3b229;color:#5b1029}
+.time{gap:8px;font-size:21px}.time button{padding:13px 18px 10px;border:2px dashed transparent;border-radius:8px}.time button[aria-pressed=true]{background:#3446ee;border-color:#dfe4ff}
+.note{position:absolute;left:56px;bottom:15px;color:#e8b9a6}
+#pins button{width:0;height:0}#pins span{position:absolute;left:0;bottom:14px;transform:translateX(-50%);background:#fff8e8;color:#5b1029;border:2px dashed #c22f45;border-radius:5px;padding:7px 13px 4px;font-size:20px;font-weight:650;white-space:nowrap;line-height:1.1}#pins span::after{content:"";position:absolute;left:50%;top:100%;width:3px;height:14px;background:#5b1029}

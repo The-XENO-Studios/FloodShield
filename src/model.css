@@ -1,0 +1,12 @@
+@import "./base.css";
+:root{--ink:#20242c}
+body{background:#d9dde3}
+.copy{position:absolute;left:56px;top:50%;transform:translateY(-46%);width:33vw;max-width:640px;pointer-events:none}.copy a{pointer-events:auto}
+h1{font-size:clamp(46px,5.5vw,106px);font-weight:600;font-stretch:80%}
+p{margin-top:28px;font-size:23px}
+.btn{background:#20242c;color:#fff}
+.time{position:absolute;left:56px;bottom:96px;font-size:21px;gap:0;border-top:2px solid #20242c}
+.time button{padding:14px 30px 0 0;opacity:.5;position:relative}.time button::before{content:"";position:absolute;left:0;top:-8px;width:14px;height:14px;border-radius:50%;background:#d9dde3;border:2px solid #20242c}.time button[aria-pressed=true]{opacity:1}.time button[aria-pressed=true]::before{background:#4453f2;border-color:#4453f2}
+.note{position:absolute;left:56px;bottom:32px;width:32vw;color:#525a68}
+#pins button{width:0;height:0;color:#20242c}
+#pins span{position:absolute;left:-1px;bottom:0;height:92px;background-clip:padding-box;border-left:2px solid #20242c;padding-left:11px;background:linear-gradient(rgba(217,221,227,.92) 48px,transparent 48px);padding-right:9px;white-space:nowrap;font-size:20px;font-weight:600;line-height:1.1;text-align:left;pointer-events:none}#pins span i{display:block;font-style:normal;font-weight:500;color:#2f3cd6}.dry #pins i{visibility:hidden}

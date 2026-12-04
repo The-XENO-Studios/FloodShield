@@ -1,26 +1,49 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: 252 246 234;
+  --ink: #57102a;
+  --heading: #8f1832;
+  --button: #b3213f;
+  --button-ink: #fff4e2;
+  --button-stitch: #ffd9c9;
+  --pin: #8f1832;
+  --pin-ring: rgb(255 255 255 / 0.65);
+  --switch: rgb(87 16 42 / 0.12);
+  --switch-on: #8f1832;
+  --switch-on-ink: #fff;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: 10 20 40;
+  --ink: #fff;
+  --heading: #fff;
+  --button: #ff9f5a;
+  --button-ink: #3b1406;
+  --button-stitch: #3b1406;
+  --pin: #fff;
+  --pin-ring: rgb(255 255 255 / 0.28);
+  --switch: rgb(255 255 255 / 0.14);
+  --switch-on: #fff;
+  --switch-on-ink: #12264d;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-background: rgb(var(--bg));
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-anek), sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: rgb(var(--bg));
+  color: var(--ink);
+  font-family: var(--font-anek), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+:lang(bn) {
+  font-family: var(--font-anek-bangla), var(--font-anek), sans-serif;
 }
