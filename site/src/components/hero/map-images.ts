@@ -13,9 +13,9 @@ export const srcSet = (view: (typeof views)[number], theme: Theme, day: Day, typ
 
 // Runs before the first paint: picks the saved or system theme, then starts
 // loading the one map picture this screen needs.
-// With motion allowed it also marks the page for the opening: the full one on desktop
-// (starting on dry land, so the dry picture loads too), words only on phones and tablets.
+// With motion allowed it also marks the page for the full opening on every screen:
+// it starts on dry land, so the dry picture loads too, behind the logo loader.
 const preload = (["light", "dark"] as const).map((theme) =>
   views.map((v) => [v.media, srcSet(v, theme, "flood", "avif"), v.sizes, srcSet(v, theme, "dry", "avif")]),
 );
-export const themeScript = `(function(d){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.documentElement.dataset.theme=t;var m=!matchMedia("(prefers-reduced-motion: reduce)").matches,f=m&&matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1024px) and (min-aspect-ratio: 1/1)").matches;if(m)d.documentElement.dataset.intro=f?"full":"text";var p=${JSON.stringify(preload)}[t==="dark"?1:0];function k(s,z){var l=d.createElement("link");l.rel="preload";l.as="image";l.type="image/avif";l.setAttribute("imagesrcset",s);l.setAttribute("imagesizes",z);l.setAttribute("fetchpriority","high");d.head.appendChild(l)}for(var i=0;i<p.length;i++)if(matchMedia(p[i][0]).matches){if(f)k(p[i][3],p[i][2]);k(p[i][1],p[i][2]);break}})(document)`;
+export const themeScript = `(function(d){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.documentElement.dataset.theme=t;var m=!matchMedia("(prefers-reduced-motion: reduce)").matches,f=m;if(m){d.documentElement.dataset.intro=f?"full":"text";d.documentElement.dataset.loading="1"}var p=${JSON.stringify(preload)}[t==="dark"?1:0];function k(s,z){var l=d.createElement("link");l.rel="preload";l.as="image";l.type="image/avif";l.setAttribute("imagesrcset",s);l.setAttribute("imagesizes",z);l.setAttribute("fetchpriority","high");d.head.appendChild(l)}for(var i=0;i<p.length;i++)if(matchMedia(p[i][0]).matches){if(f)k(p[i][3],p[i][2]);k(p[i][1],p[i][2]);break}})(document)`;

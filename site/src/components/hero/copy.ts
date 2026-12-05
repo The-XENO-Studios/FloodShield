@@ -2,6 +2,7 @@ export const copy = {
   en: {
     nav: ["How it works", "For banks", "For insurers"],
     menu: "Menu",
+    loading: "Loading FloodShield",
     title: "When the field floods, the farmer gets paid.",
     text: "FloodShield adds flood cover to farm loans. When satellites see the field under water, the payout starts by itself.",
     demo: "See the demo",
@@ -22,6 +23,7 @@ export const copy = {
   bn: {
     nav: ["কীভাবে কাজ করে", "ব্যাংকের জন্য", "বিমা কোম্পানির জন্য"],
     menu: "মেনু",
+    loading: "ফ্লাডশিল্ড লোড হচ্ছে",
     title: "কৃষি জমি ডোবার ভয়, কৃষকের আর নয়",
     text: "ফ্লাডশিল্ড কৃষিঋণের সঙ্গে বন্যার সুরক্ষা যোগ করে। স্যাটেলাইটে মাঠ পানির নিচে দেখা গেলে টাকা দেওয়া নিজে থেকেই শুরু হয়।",
     demo: "ডেমো দেখুন",

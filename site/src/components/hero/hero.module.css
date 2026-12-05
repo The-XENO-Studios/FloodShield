@@ -11,6 +11,7 @@
   height: var(--h);
   overflow: hidden;
   isolation: isolate;
+  z-index: 2; /* keeps the loader above the sections below */
   color: var(--ink);
 }
 
@@ -234,11 +235,15 @@
   font-stretch: 88%;
   letter-spacing: -0.01em;
 }
-.brand::before {
-  content: "";
+.mark {
+  flex: none;
   width: 1.46em;
   height: 1.46em;
   background: url(/badge.svg) center / contain no-repeat;
+}
+/* the loader logo flies into this spot, so it stays empty until then */
+:global(html[data-loading]) .mark {
+  visibility: hidden;
 }
 .nav {
   display: flex;
@@ -514,9 +519,13 @@
   }
 }
 
-@media (max-aspect-ratio: 3/5) and (max-height: 780px) {
-  .pin:nth-child(3) {
+/* Phones and tablets: only Karim's plot, with its "Payout started" card always open */
+@media (hover: none), (max-width: 900px) {
+  .pin:not(:first-child) {
     display: none;
+  }
+  .pin:first-child .card {
+    visibility: visible;
   }
 }
 
@@ -592,4 +601,74 @@
 .copy h1 :global(.intro-l-mask) {
   overflow: clip !important;
   overflow-clip-margin: 0.16em;
+}
+/* ---------- loader ---------- */
+/* Shown from the first paint until the map is ready, then the logo flies into the navbar.
+   If the script never runs, it hides itself after 10 seconds. */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  place-items: center;
+}
+:global(html[data-loading]) .loader {
+  display: grid;
+  animation: loader-failsafe 0s 10s forwards;
+}
+@keyframes loader-failsafe {
+  to {
+    visibility: hidden;
+  }
+}
+.loaderBg {
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--bg));
+}
+.loaderLogo {
+  position: relative;
+  width: clamp(96px, 12vw, 136px);
+  height: clamp(96px, 12vw, 136px);
+  overflow: visible;
+  will-change: transform;
+}
+/* the three wave lines sew themselves in, hold, and run out, one after another */
+.loaderLogo [data-wave] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: loader-sew 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.loaderLogo [data-wave]:nth-child(2) {
+  animation-delay: 0.14s;
+}
+.loaderLogo [data-wave]:nth-child(3) {
+  animation-delay: 0.28s;
+}
+@keyframes loader-sew {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  45%,
+  70% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+.loaderLogo [data-needle] {
+  animation: loader-needle 1s ease-in-out infinite alternate;
+}
+@keyframes loader-needle {
+  to {
+    translate: 0 -34px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loaderLogo [data-wave],
+  .loaderLogo [data-needle] {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
 }

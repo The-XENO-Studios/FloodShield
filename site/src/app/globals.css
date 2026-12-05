@@ -99,6 +99,16 @@ html {
   }
 }
 
+html[data-loading] {
+  overflow: hidden;
+  animation: loader-unlock 0s 10s forwards;
+}
+@keyframes loader-unlock {
+  to {
+    overflow: auto;
+  }
+}
+
 body {
   background: rgb(var(--bg));
   color: var(--ink);

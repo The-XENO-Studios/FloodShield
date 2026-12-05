@@ -6,6 +6,7 @@ import { copy } from "./copy";
 import { preloadOrderMap, revealFlood } from "./flood-reveal";
 import s from "./hero.module.css";
 import { srcSet, views, type Day, type Theme } from "./map-images";
+import { LogoLoader } from "./logo-loader";
 import { useIntro } from "./use-intro";
 import { useLiveMap } from "./use-live-map";
 
@@ -141,6 +142,7 @@ export function Hero() {
 
   return (
     <section ref={heroRef} className={s.hero} lang={lang} data-live={live}>
+      <LogoLoader label={t.loading} />
       <div className={s.stage}>
         {(["light", "dark"] as const).map((mode) => (
           <div key={mode} className={s[mode]} data-pic={mode}>
@@ -183,6 +185,7 @@ export function Hero() {
 
       <header className={s.header}>
         <a className={s.brand} href="#">
+          <span className={s.mark} data-mark aria-hidden="true" />
           FloodShield
         </a>
         <nav className={s.nav}>{nav}</nav>
