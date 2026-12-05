@@ -336,6 +336,9 @@
 .radar {
   position: relative;
   min-height: 560px;
+  /* sits inside the stitched border of the panel */
+  margin: 14px 0 14px 14px;
+  border-radius: 6px;
   overflow: hidden;
   background: #111;
   touch-action: pan-y;
@@ -893,8 +896,47 @@
     height: auto;
     aspect-ratio: 1;
   }
+  /* sit inside the stitched border, wide enough to show all three plots */
   .radar {
-    min-height: 440px;
+    min-height: 0;
+    aspect-ratio: 1.1;
+    margin: 14px 12px 0;
+    border-radius: 6px;
+  }
+  .plots text {
+    font-size: 54px;
+    stroke-width: 12px;
+  }
+  .plots path {
+    stroke-width: 7;
+    stroke-dasharray: 18 12;
+  }
+  .plots g[aria-pressed="true"] path,
+  .plots g:focus-visible path {
+    stroke-width: 11;
+  }
+  .when {
+    top: 10px;
+    padding: 4px 9px 3px;
+    font-size: 13px;
+  }
+  .handle span {
+    width: 40px;
+    height: 40px;
+    margin: -20px;
+  }
+}
+@media (max-width: 380px) {
+  .when {
+    top: 8px;
+    padding: 3px 6px 2px;
+    font-size: 11px;
+  }
+  .when:first-of-type {
+    left: 8px !important;
+  }
+  .when:last-of-type {
+    right: 8px !important;
   }
   .bar {
     gap: 18px;

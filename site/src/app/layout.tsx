@@ -53,7 +53,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      {/* browser extensions (e.g. Grammarly, ColorZilla) add attributes to <body> before React starts */}
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }
