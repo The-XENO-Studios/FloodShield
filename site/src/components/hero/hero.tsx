@@ -6,7 +6,6 @@ import { copy } from "./copy";
 import { preloadOrderMap, revealFlood } from "./flood-reveal";
 import s from "./hero.module.css";
 import { srcSet, views, type Day, type Theme } from "./map-images";
-import { LogoLoader } from "./logo-loader";
 import { useIntro } from "./use-intro";
 import { canRunLiveMap, useLiveMap } from "./use-live-map";
 
@@ -72,7 +71,7 @@ function MapPicture({ theme, day, alt, className }: { theme: Theme; day: Day; al
   );
 }
 
-export function Hero() {
+export function Hero({ children }: { children?: React.ReactNode }) {
   const [lang, setLang] = useLang();
   const [day, setDay] = useState<Day>("flood");
   const [dryShown, setDryShown] = useState(false);
@@ -140,6 +139,38 @@ export function Hero() {
     } catch {}
   }
 
+  // the colour switch and the language button: in the bar, and again inside the phone menu
+  const tools = (
+    <>
+      <div className={s.mode} role="group" aria-label={t.colour}>
+        <button type="button" aria-label={t.light} aria-pressed={theme === "light"} onClick={() => chooseTheme("light")}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.6" fill="currentColor" />
+            <path
+              d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"
+              stroke="currentColor"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+            />
+          </svg>
+        </button>
+        <button type="button" aria-label={t.dark} aria-pressed={theme === "dark"} onClick={() => chooseTheme("dark")}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 14.8A8.6 8.6 0 0 1 9.2 4 8.6 8.6 0 1 0 20 14.8Z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+      <button
+        type="button"
+        className={s.lang}
+        lang={lang === "en" ? "bn" : "en"}
+        onClick={() => setLang(lang === "en" ? "bn" : "en")}
+      >
+        {lang === "en" ? "বাংলা" : "English"}
+      </button>
+    </>
+  );
+
   const nav = t.nav.map((label, i) => (
     <a key={links[i]} href={links[i]}>
       {label}
@@ -147,8 +178,34 @@ export function Hero() {
   ));
 
   return (
-    <section ref={heroRef} className={s.hero} lang={lang} data-live={live} suppressHydrationWarning>
-      <LogoLoader label={t.loading} />
+    <>
+      <header className={s.header} data-header>
+        <a className={s.brand} href="#">
+          <span className={s.mark} data-mark aria-hidden="true" />
+          FloodShield
+        </a>
+        <nav className={s.nav}>{nav}</nav>
+        {tools}
+        <button type="button" className={s.burger} popoverTarget="menu" aria-label={t.menu}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+          </svg>
+        </button>
+        <nav
+          id="menu"
+          popover="auto"
+          className={s.menu}
+          onClick={(e) => e.target instanceof HTMLAnchorElement && e.currentTarget.hidePopover()}
+        >
+          {nav}
+          <div className={s.menuTools}>{tools}</div>
+        </nav>
+      </header>
+    {/* the scroll scene: the hero plus what follows it, pinned together on desktop (navbar stays outside) */}
+    <div data-scene-root>
+    <section ref={heroRef} className={s.hero} lang={lang} data-live={live} data-hero suppressHydrationWarning>
+      <div className={s.quiltEdge} data-quilt-edge aria-hidden="true" />
+      <div className={s.mapLayer} data-map-layer>
       <div className={s.stage}>
         {(["light", "dark"] as const).map((mode) => (
           <div key={mode} className={s[mode]} data-pic={mode}>
@@ -166,6 +223,8 @@ export function Hero() {
       <div ref={liveHost} className={s.live} aria-hidden="true" />
       <div className={s.haze} />
       <div className={s.shade} />
+      </div>
+      <div className={s.quiltRim} data-quilt-rim aria-hidden="true" />
 
       <div className={s.hint} data-show={canDrag} aria-hidden="true">
         <svg viewBox="0 0 48 32" className={s.hintHand}>
@@ -203,54 +262,9 @@ export function Hero() {
         ))}
       </div>
 
-      <header className={s.header}>
-        <a className={s.brand} href="#">
-          <span className={s.mark} data-mark aria-hidden="true" />
-          FloodShield
-        </a>
-        <nav className={s.nav}>{nav}</nav>
-        <div className={s.mode} role="group" aria-label={t.colour}>
-          <button type="button" aria-label={t.light} aria-pressed={theme === "light"} onClick={() => chooseTheme("light")}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="4.6" fill="currentColor" />
-              <path
-                d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"
-                stroke="currentColor"
-                strokeWidth="2.1"
-                strokeLinecap="round"
-              />
-            </svg>
-          </button>
-          <button type="button" aria-label={t.dark} aria-pressed={theme === "dark"} onClick={() => chooseTheme("dark")}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20 14.8A8.6 8.6 0 0 1 9.2 4 8.6 8.6 0 1 0 20 14.8Z" fill="currentColor" />
-            </svg>
-          </button>
-        </div>
-        <button
-          type="button"
-          className={s.lang}
-          lang={lang === "en" ? "bn" : "en"}
-          onClick={() => setLang(lang === "en" ? "bn" : "en")}
-        >
-          {lang === "en" ? "বাংলা" : "English"}
-        </button>
-        <button type="button" className={s.burger} popoverTarget="menu" aria-label={t.menu}>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-          </svg>
-        </button>
-        <nav
-          id="menu"
-          popover="auto"
-          className={s.menu}
-          onClick={(e) => e.target instanceof HTMLAnchorElement && e.currentTarget.hidePopover()}
-        >
-          {nav}
-        </nav>
-      </header>
 
-      <div className={s.copy}>
+
+      <div className={s.copy} data-hero-copy>
         <h1>{t.title}</h1>
         <p data-intro-rest>{t.text}</p>
         <div className={s.actions} data-intro-rest>
@@ -263,8 +277,9 @@ export function Hero() {
         </div>
       </div>
 
-      <div className={s.foot} data-intro-rest>
+      <div className={s.foot}>
         <div
+          data-intro-rest
           className={s.time}
           role="group"
           aria-label={t.dates}
@@ -288,8 +303,13 @@ export function Hero() {
             </button>
           ))}
         </div>
-        <p className={s.note}>{t.credit}</p>
+        <p className={s.note} data-intro-rest>
+          {t.credit}
+        </p>
       </div>
     </section>
+    {children}
+    </div>
+    </>
   );
 }

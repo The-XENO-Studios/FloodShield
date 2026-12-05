@@ -14,9 +14,9 @@ type MapControls = { start: () => void; grow: () => Promise<void> };
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 // The loader logo settles, then flies into its spot in the navbar and becomes that logo.
-function flyLogo(root: HTMLElement) {
+function flyLogo() {
   const loader = document.querySelector<HTMLElement>("[data-loader]");
-  const mark = root.querySelector<HTMLElement>("[data-mark]");
+  const mark = document.querySelector<HTMLElement>("[data-mark]");
   const logo = loader?.querySelector<SVGSVGElement>("svg");
   const done = () => {
     document.documentElement.removeAttribute("data-loading");
@@ -105,7 +105,7 @@ export function useIntro(hero: RefObject<HTMLElement | null>, lang: Lang, map: M
         ]);
         if (stopped) return;
 
-        await flyLogo(root!);
+        await flyLogo();
         if (stopped) return;
 
         if (full) {

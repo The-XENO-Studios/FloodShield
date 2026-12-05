@@ -33,7 +33,8 @@ export function useLiveMap(
   });
 
   useEffect(() => {
-    const box = host.current, hero = box?.parentElement;
+    // the canvas host sits inside the map layer, so look up the hero itself
+    const box = host.current, hero = box?.closest<HTMLElement>("[data-hero]");
     if (!box || !hero || !canRunLiveMap()) return;
     const stop = new AbortController();
     const pins = hero.querySelectorAll<HTMLElement>("[data-pin]");

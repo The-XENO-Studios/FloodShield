@@ -64,6 +64,29 @@
   font-size: 13px;
 }
 
+/* the first section slides over the hero like a fresh panel of cloth */
+.panel {
+  z-index: 2;
+  margin-top: -2px;
+  border-radius: 28px 28px 0 0;
+  background: rgb(var(--bg));
+  box-shadow: 0 -24px 60px rgb(0 0 0 / 0.12);
+}
+/* a double running stitch along its top edge, sewn in as it arrives (--sew goes 0 to 1) */
+.panelSeam {
+  --sew: 1;
+  position: absolute;
+  top: 16px;
+  left: 28px;
+  right: 28px;
+  height: 14px;
+  opacity: 0.55;
+  background:
+    linear-gradient(90deg, var(--seam-stitch) 55%, transparent 0) 0 0 / 22px 2px repeat-x,
+    linear-gradient(90deg, var(--seam-stitch) 55%, transparent 0) 11px 10px / 22px 2px repeat-x;
+  clip-path: inset(0 calc((1 - var(--sew)) * 100%) 0 0);
+}
+
 /* a double running stitch between sections */
 .seam {
   height: 18px;

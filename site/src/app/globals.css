@@ -90,13 +90,12 @@
   --font-sans: var(--font-anek), sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+
+/* desktop scroll scene: the hero and the quilt section share one stage (see scroll-story.tsx) */
+html[data-scene="on"] [data-scene-root] {
+  position: relative;
+  isolation: isolate;
+  background: rgb(var(--bg));
 }
 
 html[data-loading] {

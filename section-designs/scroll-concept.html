@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>FloodShield: scroll concept</title>
+<script>
+  // #f1-light, #f2-light, #f3-dark ... picks the frame and the theme
+  const [f, theme] = (location.hash.slice(1) || 'f1-light').split('-');
+  document.documentElement.dataset.theme = theme || 'light';
+  document.documentElement.dataset.frame = f;
+</script>
+<style>
+@font-face{font-family:Anek;src:url(media/anek-latin.woff2) format("woff2");font-weight:400 750;font-stretch:75% 100%}
+:root,[data-theme=light]{--bg:252 246 234;--ink:#57102a;--heading:#8f1832;--soft:#7a3a4c;--cloth2:#f3e8d6;--seam:#d9c6ab;--stitch:#b3213f;--flood:#2c40e8;--edge1:#e6d7bd;--edge2:#cdb898;--quilt:url(media/quilt-light.webp);--hero:url(media/hero-light.png);--mat:#e2c27e;--shadow:rgb(87 16 42 / .18)}
+[data-theme=dark]{--bg:10 20 40;--ink:#e9eefb;--heading:#fff;--soft:#b8c4de;--cloth2:#101f3c;--seam:#20345e;--stitch:#d3dcf0;--flood:#3a4dff;--edge1:#24365c;--edge2:#16264a;--quilt:url(media/quilt-dark.webp);--hero:url(media/hero-dark.png);--mat:#5a4a33;--shadow:rgb(0 0 0 / .45)}
+*{box-sizing:border-box}
+html,body{margin:0;width:1440px;height:900px;overflow:hidden;background:rgb(var(--bg));color:var(--ink);font:400 20px/1.45 Anek,sans-serif;-webkit-font-smoothing:antialiased}
+.frame{position:absolute;inset:0;display:none}
+[data-frame=f1] #f1,[data-frame=f2] #f2,[data-frame=f3] #f3,[data-frame=f4] #f4{display:block}
+
+/* the hero, shrinking into a rounded patch */
+.heroCard{position:absolute;left:50%;top:44%;width:1440px;height:900px;translate:-50% -50%;scale:.56;border-radius:220px;background:var(--hero) center/cover;box-shadow:0 30px 80px var(--shadow);overflow:hidden}
+.heroCard::after{content:"";position:absolute;inset:0;background:rgb(var(--bg)/.28)}
+.heroCard::before{content:"";position:absolute;inset:26px;z-index:1;border:4px dashed color-mix(in srgb,var(--ink) 50%,transparent);border-radius:200px}
+
+/* the round quilt, drawn flat and squashed so it reads as a 3D disc seen from above */
+.quilt{position:absolute;width:340px;height:120px;translate:-50% -50%}
+.quilt i{position:absolute;inset:0;border-radius:50%}
+.quilt .t3{translate:0 18px;background:var(--edge2);box-shadow:0 26px 40px var(--shadow)}
+.quilt .t2{translate:0 12px;background:var(--edge1)}
+.quilt .t1{translate:0 6px;background:var(--edge2);opacity:.8}
+.quilt .top{background:var(--quilt) 62% 62%/240% auto;outline:3px solid rgb(var(--bg));outline-offset:-3px}
+.quilt .rim{inset:7px;border:2.5px dashed rgb(255 255 255 / .85);border-radius:50%}
+
+/* the new section */
+.wrap{position:absolute;left:100px;width:560px}
+h2{margin:0;text-wrap:balance;font-size:84px;line-height:.92;font-weight:700;font-stretch:78%;letter-spacing:-.02em;color:var(--heading)}
+p{margin:26px 0 0;font-size:22px;line-height:1.45;max-width:26em}
+ul{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:16px;font-size:19px}
+li{position:relative;padding-left:34px}
+li::before{content:"";position:absolute;left:0;top:.62em;width:20px;height:2px;background:linear-gradient(90deg,var(--heading) 55%,transparent 0) 0 0/8px 2px}
+.tag{display:inline-block;margin-bottom:22px;font-size:17px;font-weight:650;color:var(--soft)}
+.panelTop{position:absolute;left:0;right:0;height:2000px;border-radius:28px 28px 0 0;background:rgb(var(--bg));box-shadow:0 -24px 60px rgb(0 0 0 / .12)}
+.panelTop::before{content:"";position:absolute;top:16px;left:28px;right:28px;height:14px;opacity:.55;background:linear-gradient(90deg,var(--stitch) 55%,transparent 0) 0 0/22px 2px repeat-x,linear-gradient(90deg,var(--stitch) 55%,transparent 0) 11px 10px/22px 2px repeat-x}
+.woman{position:absolute;width:720px}
+.caption{position:absolute;font-size:15px;font-weight:600;color:var(--soft);white-space:nowrap}
+.caption::before{content:"";display:inline-block;width:26px;height:2px;margin:0 10px 4px 0;background:linear-gradient(90deg,var(--soft) 55%,transparent 0) 0 0/8px 2px;vertical-align:middle}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <pattern id="quiltFill" patternContentUnits="objectBoundingBox" width="1" height="1"><image href="media/quilt-light.webp" class="qimg" x="-.55" y="-.9" width="2.4" height="2.4" preserveAspectRatio="xMidYMid slice"/></pattern>
+    <pattern id="quiltFillDark" patternContentUnits="objectBoundingBox" width="1" height="1"><image href="media/quilt-dark.webp" x="-.55" y="-.9" width="2.4" height="2.4" preserveAspectRatio="xMidYMid slice"/></pattern>
+    <!-- her figure, split so the quilt can sit between her lap and her hands -->
+    <g id="woman-back">
+      <ellipse cx="240" cy="396" rx="222" ry="34" fill="var(--mat)"/>
+      <g stroke="#b8893d" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round" opacity=".7"><path d="M44 396h392M74 383h332M74 409h332"/></g>
+      <path d="M190 120c0-44 24-70 52-70s52 26 52 70c0 20 6 40 18 58l-6 24-124 0-6-24c10-18 14-38 14-58z" fill="#7a1f3d"/>
+      <path d="M176 190c-26 10-40 50-44 110l-4 46h224l-4-46c-4-60-18-100-44-110-20-8-40-10-64-10s-44 2-64 10z" fill="#c22f45"/>
+      <path d="M296 186c10 34-8 74-60 104l-58 30-10-18 58-32c42-24 58-54 52-82z" fill="#7a1f3d"/>
+      <path d="M302 186c10 36-10 78-64 110l-60 32" fill="none" stroke="#f3b229" stroke-width="6" stroke-linecap="round"/>
+      <path d="M227 164h26v24c-8 6-18 6-26 0z" fill="#9c5f39"/>
+      <g transform="rotate(10 240 126)">
+        <ellipse cx="240" cy="128" rx="31" ry="35" fill="#b5754a"/>
+        <path d="M211 116c4-20 16-30 29-30s25 10 29 30c-8-8-18-12-29-12s-21 4-29 12z" fill="#1f120d"/>
+        <path d="M223 129q6 5 12 0M246 129q6 5 12 0" fill="none" stroke="#3a1a12" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M234 148q7 4 14 0" fill="none" stroke="#3a1a12" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="250" cy="141" r="3" fill="none" stroke="#f3b229" stroke-width="1.8"/>
+        <path d="M203 124c0-34 16-56 37-56s37 22 37 56c-6-24-20-38-37-38s-31 14-37 38z" fill="#7a1f3d"/>
+        <path d="M205 118c3-28 17-46 35-46s32 18 35 46" fill="none" stroke="#f3b229" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <path d="M58 382c12-56 80-82 182-82s170 26 182 82c-52 16-114 24-182 24s-130-8-182-24z" fill="#a8213a"/>
+      <path d="M58 382c52 16 114 24 182 24s130-8 182-24" fill="none" stroke="#f3b229" stroke-width="7"/>
+      <path d="M68 371c50 15 108 22 172 22s122-7 172-22" fill="none" stroke="#fff4e2" stroke-width="2.5" stroke-dasharray="7 6"/>
+      <path d="M356 388c16-4 34 0 40 8-12 6-34 7-46 2z" fill="#9c5f39"/>
+    </g>
+    <!-- the round quilt in her lap: a disc with thickness and a stitched rim -->
+    <g id="lap-quilt">
+      <ellipse cx="240" cy="331" rx="118" ry="36" fill="#cdb898"/>
+      <ellipse cx="240" cy="325" rx="118" ry="36" fill="#e6d7bd"/>
+      <ellipse cx="240" cy="319" rx="118" ry="36" class="qtop"/>
+      <ellipse cx="240" cy="319" rx="109" ry="31" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 5" opacity=".9"/>
+    </g>
+    <g id="woman-front">
+      <path d="M146 250q-12 40 14 68" fill="none" stroke="#b5754a" stroke-width="22" stroke-linecap="round"/>
+      <path d="M150 300l-10 12M155 304l-10 12" stroke="#f3b229" stroke-width="3.5" stroke-linecap="round"/>
+      <ellipse cx="166" cy="322" rx="16" ry="11" fill="#b5754a"/>
+      <path d="M336 246q18 34-10 56" fill="none" stroke="#b5754a" stroke-width="22" stroke-linecap="round"/>
+      <path d="M340 282l12 7M337 288l12 7" stroke="#2c8a6d" stroke-width="3.5" stroke-linecap="round"/>
+      <ellipse cx="320" cy="302" rx="15" ry="11" fill="#b5754a" transform="rotate(-30 320 302)"/>
+      <path d="M318 300l26-48" stroke="#d7dbe4" stroke-width="3.2" stroke-linecap="round"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- 1. scrolling starts: the hero shrinks and rounds into a quilted patch -->
+<section class="frame" id="f1">
+  <div class="heroCard"></div>
+  <div class="panelTop" style="top:800px"></div>
+</section>
+
+<!-- 2. the map is now a small round quilt, floating down toward her -->
+<section class="frame" id="f2">
+  <div class="panelTop" style="top:120px"></div>
+  <div class="quilt" style="left:800px;top:265px"><i class="t3"></i><i class="t2"></i><i class="t1"></i><i class="top"></i><i class="rim"></i></div>
+  <div class="wrap" style="top:330px">
+    <span class="tag">How the cover pays for itself</span>
+    <h2>Many plots, one quilt.</h2>
+  </div>
+  <svg class="woman" viewBox="0 0 480 440" style="left:660px;top:470px"><use href="#woman-back"/><use href="#woman-front"/></svg>
+</section>
+
+<!-- 3. the quilt lands in her lap, and she stitches it -->
+<section class="frame" id="f3">
+  <div class="wrap" style="top:170px">
+    <span class="tag">How the cover pays for itself</span>
+    <h2>Many plots, one quilt.</h2>
+    <p>A nakshi kantha joins many small pieces of cloth into one strong quilt. Flood cover works the same way: every farmer pays a small premium inside the loan, and together it pays whoever the water reaches.</p>
+  </div>
+  <svg class="woman" viewBox="0 0 480 440" style="left:660px;top:120px">
+    <use href="#woman-back"/><use href="#lap-quilt"/><use href="#woman-front"/>
+    <path d="M344 252c14-30 38-34 44-14 8 28-34 58-96 84" fill="none" stroke="#d0103a" stroke-width="2.4" stroke-linecap="round"/>
+  </svg>
+</section>
+
+<!-- 4. settled: the stitched rim is complete and the three ideas are spelled out -->
+<section class="frame" id="f4">
+  <div class="wrap" style="top:120px">
+    <span class="tag">How the cover pays for itself</span>
+    <h2>Many plots, one quilt.</h2>
+    <p>A nakshi kantha joins many small pieces of cloth into one strong quilt. Flood cover works the same way: every farmer pays a small premium inside the loan, and together it pays whoever the water reaches.</p>
+    <ul>
+      <li>Every insured plot adds one small patch.</li>
+      <li>Only plots under water are paid, so the cost stays low for everyone.</li>
+      <li>A licensed insurer holds the quilt, and reinsurance backs it in the worst years.</li>
+    </ul>
+  </div>
+  <svg class="woman" viewBox="0 0 480 440" style="left:660px;top:120px">
+    <use href="#woman-back"/><use href="#lap-quilt"/>
+    <ellipse cx="240" cy="319" rx="113" ry="33" fill="none" stroke="#d0103a" stroke-width="2.6" stroke-dasharray="7 5"/>
+    <use href="#woman-front"/>
+    <path d="M344 252c10-20 26-22 30-8 4 16-24 40-62 66" fill="none" stroke="#d0103a" stroke-width="2.4" stroke-linecap="round"/>
+  </svg>
+</section>
+
+<script>
+  // the quilt's top takes the map picture of the current theme
+  const fill = document.documentElement.dataset.theme === 'dark' ? 'url(#quiltFillDark)' : 'url(#quiltFill)';
+  document.querySelectorAll('.qtop').forEach((e) => e.setAttribute('fill', fill));
+</script>
+</body>
+</html>

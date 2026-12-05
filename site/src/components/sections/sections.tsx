@@ -19,7 +19,8 @@ export function Problem() {
   const [lang] = useLang();
   const t = copy[lang].problem;
   return (
-    <section className={s.section} id="problem" lang={lang}>
+    <section className={cx(s.section, s.panel)} id="problem" lang={lang} data-panel>
+      <div className={s.panelSeam} data-panel-seam aria-hidden="true" />
       <div className={cx(s.wrap, s.problem)}>
         <div>
           <h2>{t.title}</h2>

@@ -7,11 +7,12 @@
   --stage-x: calc((100vw - var(--stage-w)) / 2);
   --stage-y: calc((var(--h) - var(--stage-h)) * var(--focus));
   --edge: clamp(20px, 3.34vw, 64px);
+  /* --out goes 0 to 1 as the scroll scene fades the words away (see scroll-story.tsx) */
+  --out: 0;
   position: relative;
   height: var(--h);
   overflow: hidden;
-  isolation: isolate;
-  z-index: 2; /* keeps the loader above the sections below */
+  transform-origin: 50% 35%;
   color: var(--ink);
 }
 
@@ -202,12 +203,24 @@
 
 /* Top bar */
 .header {
-  position: absolute;
-  inset: 0 0 auto;
+  --edge: clamp(20px, 3.34vw, 64px);
+  --float: 0;
+  --pad: clamp(14px, 1.6vw, 30px);
+  --side: max(14px, calc((100vw - 1180px) / 2));
+  position: fixed;
+  z-index: 50;
+  top: calc(var(--float) * 12px);
+  left: calc(var(--float) * var(--side));
+  right: calc(var(--float) * var(--side));
   display: flex;
   align-items: center;
   gap: clamp(20px, 2.3vw, 44px);
-  padding: clamp(14px, 1.6vw, 30px) calc(var(--edge) - 8px);
+  padding: calc(var(--pad) - var(--float) * (var(--pad) - 8px)) calc(var(--edge) - 8px - var(--float) * (var(--edge) - 30px));
+  border-radius: calc(var(--float) * 999px);
+  background: rgb(var(--bg) / calc(var(--float) * 0.88));
+  box-shadow: 0 10px 34px rgb(0 0 0 / calc(var(--float) * 0.14));
+  backdrop-filter: blur(calc(var(--float) * 12px));
+  color: var(--ink);
   font-size: clamp(17px, 1.1vw, 21px);
   font-weight: 500;
   pointer-events: none;
@@ -745,5 +758,119 @@
 @media (prefers-reduced-motion: reduce) {
   .hintCursor {
     animation: none;
+  }
+}
+
+/* ---------- scroll scene: the map becomes a round quilt (see scroll-story.tsx) ---------- */
+.mapLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  will-change: clip-path, transform;
+}
+/* the stitched rim and the quilted edge travel with the round map */
+.quiltRim,
+.quiltEdge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.quiltRim {
+  z-index: 3;
+  border: 3px dashed rgb(255 255 255 / 0.9);
+  box-shadow: inset 0 0 0 7px rgb(var(--bg) / 0.35);
+}
+.quiltEdge {
+  z-index: 2;
+  translate: 0 14px;
+  background: var(--quilt-edge, #cdb898);
+  box-shadow:
+    0 -6px 0 var(--quilt-edge-light, #e6d7bd),
+    0 28px 42px rgb(0 0 0 / 0.22);
+}
+:global([data-theme="dark"]) .quiltEdge {
+  --quilt-edge: #16264a;
+  --quilt-edge-light: #24365c;
+}
+/* the words, pins, dates and drag hint fade away together */
+/* above the map layer (z-index 3), so the 3D map never blocks the buttons */
+.copy,
+.foot,
+.pins,
+.hint {
+  z-index: 5;
+}
+.copy,
+.foot,
+.pins {
+  opacity: calc(1 - var(--out));
+  translate: 0 calc(var(--out) * -28px);
+}
+.hint {
+  opacity: calc(1 - var(--out));
+}
+.hero[data-out="true"] :is(.copy, .foot, .pins) {
+  visibility: hidden;
+}
+/* ---------- phones: once you scroll, the navbar becomes a single floating menu button ---------- */
+.menuTools {
+  display: none;
+}
+@media (max-width: 900px) {
+  .header {
+    transition:
+      background 0.3s,
+      box-shadow 0.3s;
+  }
+  .header > :not(.burger, .menu) {
+    transition: opacity 0.3s;
+  }
+  .header[data-floating] {
+    left: auto;
+    top: 12px;
+    right: 14px;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .header[data-floating] > :not(.burger, .menu) {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .header[data-floating] .burger {
+    width: 54px;
+    height: 54px;
+    margin: 0;
+    border-radius: 50%;
+    background: rgb(var(--bg) / 0.94);
+    box-shadow: 0 8px 26px rgb(0 0 0 / 0.18);
+    outline: 1.5px dashed color-mix(in srgb, var(--ink) 40%, transparent);
+    outline-offset: -6px;
+  }
+  .header[data-floating] .menu {
+    inset: 76px 14px auto auto;
+  }
+  /* the menu also holds the colour switch and the language button */
+  .menuTools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 6px;
+    padding-top: 14px;
+    border-top: 2px dashed color-mix(in srgb, var(--ink) 20%, transparent);
+  }
+  .menuTools .lang {
+    padding: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .header > * {
+    transition: none;
   }
 }

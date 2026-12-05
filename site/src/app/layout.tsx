@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { themeScript } from "@/components/hero/map-images";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 const anek = localFont({
