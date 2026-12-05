@@ -94,10 +94,10 @@ assets/            Radar pictures, flood outline and logo used by the designs
 
 ### AI tools
 
-| Tool                        | What it was used for                                                                                                                                                                                                             |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Claude Code** (Anthropic) | Writing and designing with us: website code, the 3D map scenes and design renders, page text and Bangla translation, pitch deck layout, the video script, and the code that drew the video's animation, music and sound effects. |
-| **ElevenLabs**              | The pitch video's voiceover.                                                                                                                                                                                                     |
+| Tool                   | What it was used for                                                                                                                                               |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Claude** (Anthropic) | Partial writing: Partial website code, the 3D map scenes, page text and Bangla translation, and the code that drew the video's animation, music and sound effects. |
+| **ElevenLabs**         | The pitch video's voiceover.                                                                                                                                       |
 
 **AI-generated media is labelled where it appears.** The pitch video's ink-wash scenes carry the label "Animation Made With AI". No pictures on the website are AI-generated: the map is drawn by our own code from OpenStreetMap data, and the radar pictures are real satellite data.
 
