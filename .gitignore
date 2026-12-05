@@ -1,0 +1,31 @@
+# installed packages (npm install brings them back)
+node_modules/
+
+# Next.js build output
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# local settings and secrets
+.env*
+!.env.example
+
+# Python, for the AI pipeline later
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# big local data and model files
+data/
+*.tif
+*.tiff
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# system files
+.DS_Store
+Thumbs.db

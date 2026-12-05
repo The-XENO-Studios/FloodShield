@@ -1,9 +1,12 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
-import { copy, type Lang } from "./copy";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useLang } from "@/lib/use-lang";
+import { copy } from "./copy";
+import { preloadOrderMap, revealFlood } from "./flood-reveal";
 import s from "./hero.module.css";
 import { srcSet, views, type Day, type Theme } from "./map-images";
+import { useIntro } from "./use-intro";
 import { useLiveMap } from "./use-live-map";
 
 const links = ["#how-it-works", "#banks", "#insurers"];
@@ -35,6 +38,11 @@ function savedTheme(): Theme {
 
 function MapPicture({ theme, day, alt, className }: { theme: Theme; day: Day; alt: string; className: string }) {
   const [ready, setReady] = useState(false);
+  const img = useRef<HTMLImageElement>(null);
+  // a picture that finished loading before React started never fires onLoad
+  useLayoutEffect(() => {
+    if (img.current?.complete && img.current.naturalWidth) setReady(true);
+  }, []);
   return (
     <picture className={className} data-ready={ready}>
       {views.flatMap((v) =>
@@ -50,6 +58,7 @@ function MapPicture({ theme, day, alt, className }: { theme: Theme; day: Day; al
       )}
       {/* lazy means the hidden theme's picture is never downloaded */}
       <img
+        ref={img}
         src={`/map/wide-${theme}-${day}-1280.webp`}
         alt={alt}
         loading="lazy"
@@ -63,13 +72,53 @@ function MapPicture({ theme, day, alt, className }: { theme: Theme; day: Day; al
 }
 
 export function Hero() {
-  const [lang, setLang] = useState<Lang>("en");
+  const [lang, setLang] = useLang();
   const [day, setDay] = useState<Day>("flood");
+  const [dryShown, setDryShown] = useState(false);
   const [wantDry, setWantDry] = useState(false);
+  const [revealing, setRevealing] = useState(false);
   const [open, setOpen] = useState(0);
   const theme = useSyncExternalStore<Theme>(watchTheme, readTheme, () => "light");
   const liveHost = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  const revealRef = useRef<HTMLCanvasElement>(null);
   const live = useLiveMap(liveHost, theme, day, ground);
+  const now = useRef({ day, live, run: 0 });
+  useEffect(() => {
+    now.current.day = day;
+    now.current.live = live;
+  });
+
+  // Switch the date. The still picture grows (or drains) the flood the same way the 3D map does.
+  async function switchDay(next: Day) {
+    if (next === now.current.day) return;
+    now.current.day = next;
+    setDay(next);
+    setWantDry(true);
+    if (now.current.live === "on" || matchMedia("(prefers-reduced-motion: reduce)").matches) return setDryShown(next === "dry");
+    const run = ++now.current.run;
+    await new Promise(requestAnimationFrame);
+    const box = heroRef.current?.querySelector(`[data-pic="${readTheme()}"]`);
+    const [wet, dry] = box ? [...box.querySelectorAll("img")] : [];
+    if (!wet || !dry || !revealRef.current) return setDryShown(next === "dry");
+    setRevealing(true);
+    try {
+      await revealFlood(revealRef.current, dry, wet, next === "flood", () => run === now.current.run);
+    } catch {}
+    if (run !== now.current.run) return;
+    setDryShown(next === "dry");
+    requestAnimationFrame(() => run === now.current.run && setRevealing(false));
+  }
+
+  useIntro(heroRef, lang, {
+    start: () => {
+      now.current.day = "dry";
+      setDay("dry");
+      setDryShown(true);
+      setWantDry(true);
+    },
+    grow: () => switchDay("flood"),
+  });
   const t = copy[lang];
 
   // React's development remount clears the attribute set by the head script.
@@ -91,16 +140,20 @@ export function Hero() {
   ));
 
   return (
-    <section className={s.hero} lang={lang} data-live={live}>
+    <section ref={heroRef} className={s.hero} lang={lang} data-live={live}>
       <div className={s.stage}>
         {(["light", "dark"] as const).map((mode) => (
-          <div key={mode} className={s[mode]}>
+          <div key={mode} className={s[mode]} data-pic={mode}>
             <MapPicture theme={mode} day="flood" alt={t.map} className={s.map} />
-            {wantDry && (
-              <MapPicture theme={mode} day="dry" alt="" className={`${s.map} ${s.dry} ${day === "dry" ? s.shown : ""}`} />
-            )}
+            <MapPicture
+              theme={mode}
+              day="dry"
+              alt=""
+              className={`${s.map} ${s.dry} ${wantDry ? s.want : ""} ${dryShown ? s.shown : ""}`}
+            />
           </div>
         ))}
+        <canvas ref={revealRef} className={s.reveal} data-on={revealing} aria-hidden="true" />
       </div>
       <div ref={liveHost} className={s.live} aria-hidden="true" />
       <div className={s.haze} />
@@ -176,8 +229,8 @@ export function Hero() {
 
       <div className={s.copy}>
         <h1>{t.title}</h1>
-        <p>{t.text}</p>
-        <div className={s.actions}>
+        <p data-intro-rest>{t.text}</p>
+        <div className={s.actions} data-intro-rest>
           <a className={s.button} href="#demo">
             {t.demo}
           </a>
@@ -187,17 +240,26 @@ export function Hero() {
         </div>
       </div>
 
-      <div className={s.foot}>
-        <div className={s.time} role="group" aria-label={t.dates} onPointerEnter={() => setWantDry(true)}>
+      <div className={s.foot} data-intro-rest>
+        <div
+          className={s.time}
+          role="group"
+          aria-label={t.dates}
+          onPointerEnter={() => {
+            setWantDry(true);
+            preloadOrderMap();
+          }}
+          onFocus={() => {
+            setWantDry(true);
+            preloadOrderMap();
+          }}
+        >
           {(["dry", "flood"] as const).map((d) => (
             <button
               key={d}
               type="button"
               aria-pressed={day === d}
-              onClick={() => {
-                setWantDry(true);
-                setDay(d);
-              }}
+              onClick={() => switchDay(d)}
             >
               {t[d]}
             </button>
