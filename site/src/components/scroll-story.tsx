@@ -17,7 +17,8 @@ const $ = <T extends Element = HTMLElement>(sel: string) => document.querySelect
 // the navbar floats off into a rounded bar, the map closes into a round quilt with a stitched
 // rim, tilts into a 3D disc and lands in the village woman's lap as her section slides up;
 // then the thread draws itself and the words fade in.
-// Phones: no pin. The navbar floats, the words fade, and the quilt drops into her lap.
+// Phones: no pin. The navbar turns into a menu button, the hero words stay put, and the quilt
+// drops into her lap. Tablets: the navbar floats and the words fade.
 // Reduced motion: no animation; the navbar simply turns into the floating bar once you scroll.
 export function ScrollStory() {
   useEffect(() => {
@@ -104,11 +105,13 @@ export function ScrollStory() {
         }
 
         if (!desktop) {
-          // phones and tablets: no pin. Tablets get the floating bar, phones the menu button.
-          const fade = gsap
-            .timeline({ scrollTrigger: { trigger: hero, start: "top top", end: "+=45%", scrub: 0.4 } })
-            .fromTo(hero, { "--out": 0 }, { "--out": 1, ease: "none" }, 0);
-          if (!phone) fade.fromTo(header, { "--float": 0 }, { "--float": 1, ease: "none" }, 0);
+          // phones and tablets: no pin. Phones get the menu button and keep the hero words as they are;
+          // tablets get the floating bar and the words fade.
+          if (!phone)
+            gsap
+              .timeline({ scrollTrigger: { trigger: hero, start: "top top", end: "+=45%", scrub: 0.4 } })
+              .fromTo(header, { "--float": 0 }, { "--float": 1, ease: "none" }, 0)
+              .fromTo(hero, { "--out": 0 }, { "--out": 1, ease: "none" }, 0);
           gsap.from(lapQuilt, {
             y: -90,
             opacity: 0,

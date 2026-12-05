@@ -640,12 +640,6 @@
   font-size: 22px;
   font-stretch: 84%;
 }
-.panel {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding: 30px 34px;
-}
 .panelTable {
   grid-column: 1 / -1;
   padding: 34px 40px 40px;
@@ -972,9 +966,6 @@
     display: none;
   }
   .side,
-  .panel {
-    padding: 24px 20px;
-  }
   .panelTable {
     padding: 26px 20px 30px;
   }
