@@ -8,7 +8,7 @@ import s from "./hero.module.css";
 import { srcSet, views, type Day, type Theme } from "./map-images";
 import { LogoLoader } from "./logo-loader";
 import { useIntro } from "./use-intro";
-import { useLiveMap } from "./use-live-map";
+import { canRunLiveMap, useLiveMap } from "./use-live-map";
 
 const links = ["#how-it-works", "#banks", "#insurers"];
 
@@ -84,6 +84,12 @@ export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const revealRef = useRef<HTMLCanvasElement>(null);
   const live = useLiveMap(liveHost, theme, day, ground);
+  // only computers that load the draggable 3D map get the "drag" hint
+  const canDrag = useSyncExternalStore(
+    () => () => {},
+    canRunLiveMap,
+    () => false,
+  );
   const now = useRef({ day, live, run: 0 });
   useEffect(() => {
     now.current.day = day;
@@ -141,7 +147,7 @@ export function Hero() {
   ));
 
   return (
-    <section ref={heroRef} className={s.hero} lang={lang} data-live={live}>
+    <section ref={heroRef} className={s.hero} lang={lang} data-live={live} suppressHydrationWarning>
       <LogoLoader label={t.loading} />
       <div className={s.stage}>
         {(["light", "dark"] as const).map((mode) => (
@@ -160,6 +166,20 @@ export function Hero() {
       <div ref={liveHost} className={s.live} aria-hidden="true" />
       <div className={s.haze} />
       <div className={s.shade} />
+
+      <div className={s.hint} data-show={canDrag} aria-hidden="true">
+        <svg viewBox="0 0 48 32" className={s.hintHand}>
+          <g className={s.hintCursor}>
+            <path
+              d="M18 4.2a2.2 2.2 0 0 1 4.4 0V13a2.2 2.2 0 0 1 4.4 0v1a2.2 2.2 0 0 1 4.4 0v1.5a2.2 2.2 0 0 1 4.4 0V21a7 7 0 0 1-7 7h-4.2a6.5 6.5 0 0 1-4.8-2.1l-5.9-6.4a2.4 2.4 0 0 1 3.5-3.3l.8.8Z"
+              fill="#fff"
+              stroke="#fff"
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+            />
+          </g>
+        </svg>
+      </div>
 
       <div className={s.pins}>
         {plots.map((p, i) => (

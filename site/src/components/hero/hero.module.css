@@ -672,3 +672,78 @@
     stroke-dashoffset: 0;
   }
 }
+/* ---------- "drag to look around" hint (desktop with the 3D map only) ---------- */
+.hint {
+  position: absolute;
+  left: 50%;
+  /* level with the buttons, in the gap between the words and the dates */
+  bottom: calc(var(--edge) + 6px);
+  translate: -50% 0;
+  display: none;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+.hint[data-show="true"] {
+  display: flex;
+}
+/* on smaller desktops the map credit wraps narrower, so it never meets the hint */
+@media (min-aspect-ratio: 1/1) and (max-width: 1399px) {
+  .foot {
+    max-width: 37vw;
+  }
+}
+/* small laptops: centre it in the gap between the buttons and the credit */
+@media (min-aspect-ratio: 1/1) and (max-width: 1199px) {
+  .hint {
+    left: 46%;
+  }
+}
+/* wait for the opening to finish, and leave once the map has been dragged */
+:global(html[data-intro]) .hero:not([data-intro="done"]) .hint,
+.hero[data-live="on"] .hint {
+  opacity: 0;
+}
+.hintHand {
+  display: block;
+  width: 54px;
+  height: 36px;
+  overflow: visible;
+  /* a soft shadow keeps the white hand visible on the light map */
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35)) drop-shadow(0 3px 8px rgb(0 0 0 / 0.25));
+}
+/* press, drag right, drag left, let go */
+.hintCursor {
+  animation: hint-drag 2.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 80%;
+}
+@keyframes hint-drag {
+  0%,
+  12% {
+    translate: -10px 0;
+    scale: 1;
+  }
+  20% {
+    translate: -10px 0;
+    scale: 0.86;
+  }
+  48% {
+    translate: 12px 0;
+    scale: 0.86;
+  }
+  76% {
+    translate: -10px 0;
+    scale: 0.86;
+  }
+  86%,
+  100% {
+    translate: -10px 0;
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hintCursor {
+    animation: none;
+  }
+}

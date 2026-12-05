@@ -7,7 +7,7 @@ import type { Day, Theme } from "./map-images";
 type State = "off" | "ready" | "on";
 
 // Phones, tablets, data-saver and weaker computers keep the still picture.
-function canRunLiveMap() {
+export function canRunLiveMap() {
   const n = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
   return (
     matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1024px) and (min-aspect-ratio: 1/1)").matches &&

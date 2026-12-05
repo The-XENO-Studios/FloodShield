@@ -129,8 +129,8 @@ export function useIntro(hero: RefObject<HTMLElement | null>, lang: Lang, map: M
           },
         });
         const words = full ? 0.25 : 0.05;
-        if (full) tl.to(pins, { "--pop": 1, duration: 0.6, ease: "back.out(2.2)", stagger: 0.14 }, 0);
-        tl.to(parts, { yPercent: 0, duration: 0.85, ease: "expo.out", stagger: lang === "bn" ? 0.07 : 0.022 }, words).to(
+        if (full) tl.to(pins, { "--pop": 1, duration: 0.3, ease: "back.out(2.2)", stagger: 0.1 }, 0);
+        tl.to(parts, { yPercent: 0, duration: 0.75, ease: "expo.out", stagger: lang === "bn" ? 0.07 : 0.022 }, words).to(
           rest,
           { autoAlpha: 1, y: 0, duration: 0.6, ease: "power2.out", stagger: 0.1 },
           words + (lang === "bn" ? 0.35 : 0.5),
