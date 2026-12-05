@@ -879,11 +879,19 @@
     padding: 30px 24px;
   }
   .pix {
-    gap: 16px;
+    gap: 14px;
+  }
+  /* each picture takes half of the box, never more */
+  .pix figure {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 250px;
+    font-size: 14px;
   }
   .pix svg {
-    width: 42vw;
-    height: 42vw;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
   }
   .radar {
     min-height: 440px;
