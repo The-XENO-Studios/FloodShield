@@ -167,9 +167,9 @@ Every new AI tool, dataset, API and library will be added to this README as it i
 
 ## Links
 
-- Live demo: _to be added_
-- Pitch video: _to be added_
-- Pitch deck: _to be added_
+- Live demo: https://floodshield-aethermind.vercel.app/
+- Pitch video: https://youtu.be/FBsnlLQYRI0
+- Pitch deck: https://drive.google.com/file/d/1Cx2sakkRWRb5ynT3lLJPof9S_-VpZ7mX/view?usp=sharing
 
 ## Licence
 
