@@ -1,7 +1,8 @@
 "use client";
 
+import gsap from "gsap";
 import Image from "next/image";
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import type { Lang } from "@/lib/use-lang";
 import { copy, num, taka } from "./copy";
 import { RuleTable } from "./rule-table";
@@ -52,7 +53,44 @@ export function FloodDemo({ lang }: { lang: Lang }) {
   const [split, setSplit] = useState(42);
   const [pick, setPick] = useState(0);
   const box = useRef<HTMLDivElement>(null);
+  const nudged = useRef(false);
   const plot = plots[pick];
+
+  // The first time the radar comes into view, the divider sweeps right, then left, then settles,
+  // so people see that it can be dragged. Touching the picture or the slider stops it at once.
+  useEffect(() => {
+    const el = box.current;
+    if (!el || nudged.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let sweep: gsap.core.Timeline | undefined;
+    const stop = () => {
+      nudged.current = true;
+      sweep?.kill();
+      seen.disconnect();
+    };
+    const seen = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        seen.disconnect();
+        nudged.current = true;
+        const at = { x: 42 };
+        sweep = gsap
+          .timeline({ delay: 0.35, defaults: { ease: "power2.inOut" }, onUpdate: () => setSplit(Math.round(at.x * 10) / 10) })
+          .to(at, { x: 66, duration: 0.75 })
+          .to(at, { x: 20, duration: 1.05 })
+          .to(at, { x: 42, duration: 0.75 });
+      },
+      { threshold: 0.6 },
+    );
+    seen.observe(el);
+    el.addEventListener("pointerdown", stop);
+    el.addEventListener("keydown", stop);
+    return () => {
+      seen.disconnect();
+      sweep?.kill();
+      el.removeEventListener("pointerdown", stop);
+      el.removeEventListener("keydown", stop);
+    };
+  }, [tab]);
   const words = t.plots[pick];
 
   const moveTo = (e: PointerEvent) => {
@@ -142,7 +180,7 @@ export function FloodDemo({ lang }: { lang: Lang }) {
                 aria-label={t.slider}
                 aria-valuemin={0}
                 aria-valuemax={100}
-                aria-valuenow={split}
+                aria-valuenow={Math.round(split)}
                 onKeyDown={keys}
               >
                 <span>

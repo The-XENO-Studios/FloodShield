@@ -94,6 +94,67 @@ export function ScrollStory() {
             { "--sew": 1, ease: "none", scrollTrigger: { trigger: panel, start: "top bottom", end: "top 25%", scrub: 0.6 } },
           );
 
+        // "How it works": the round icons grow from nothing one after another, and each step's
+        // words rise into place just after its icon. Steps that come into view together are staggered.
+        const steps = gsap.utils.toArray<HTMLElement>("[data-step]");
+        if (motion && steps.length) {
+          const icon = (el: HTMLElement) => el.querySelector("svg");
+          const words = (el: HTMLElement) => el.querySelectorAll(":scope > :not(svg)");
+          steps.forEach((el) => {
+            gsap.set(icon(el), { scale: 0, transformOrigin: "50% 50%" });
+            gsap.set(words(el), { autoAlpha: 0, y: 26 });
+          });
+          ScrollTrigger.batch(steps, {
+            start: "top 85%",
+            once: true,
+            onEnter: (batch) => {
+              const tl = gsap.timeline();
+              (batch as HTMLElement[]).forEach((el, i) => {
+                tl.to(icon(el), { scale: 1, duration: 0.7, ease: "back.out(1.6)" }, i * 0.16).to(
+                  words(el),
+                  { autoAlpha: 1, y: 0, duration: 0.6, ease: "power2.out", stagger: 0.07, clearProps: "opacity,visibility,transform" },
+                  i * 0.16 + 0.22,
+                );
+              });
+            },
+          });
+        }
+
+        // "A flood takes the harvest": the three fact cards rise in one after another
+        const facts = gsap.utils.toArray<HTMLElement>("[data-fact]");
+        if (motion && facts.length) {
+          gsap.set(facts, { autoAlpha: 0, y: 48 });
+          ScrollTrigger.batch(facts, {
+            start: "top 88%",
+            once: true,
+            onEnter: (batch) =>
+              gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.15, clearProps: "opacity,visibility,transform" }),
+          });
+        }
+
+        // "Built for the people floods hit hardest": the SDG cards land as a small, untidy stack in the
+        // first card's place, then are dealt downward one by one into their own places
+        const goals = gsap.utils.toArray<HTMLElement>("[data-goal]");
+        if (motion && goals.length) {
+          const tilt = (i: number) => [-2.5, 3, -3.5, 2][i % 4];
+          const toFirst = (el: HTMLElement) => goals[0].offsetTop - el.offsetTop;
+          gsap.set(goals, { autoAlpha: 0 });
+          ScrollTrigger.create({
+            trigger: goals[0].parentElement,
+            start: "top 80%",
+            once: true,
+            onEnter: () => {
+              gsap.set(goals, { zIndex: (i) => goals.length - i, y: (_, el) => toFirst(el) - 60, rotation: tilt });
+              gsap
+                .timeline()
+                .to(goals, { autoAlpha: 1, y: (_, el) => toFirst(el), duration: 0.45, ease: "power2.out", stagger: 0.07 })
+                .to(goals[0], { rotation: 0, duration: 0.4, ease: "power2.out" })
+                .to(goals.slice(1), { y: 0, rotation: 0, duration: 0.75, ease: "power3.out", stagger: 0.2 }, "<")
+                .set(goals, { clearProps: "opacity,visibility,transform,zIndex" });
+            },
+          });
+        }
+
         if (!motion) {
           // reduced motion: no animation, the navbar just becomes the floating bar once you scroll
           ScrollTrigger.create({
@@ -180,6 +241,9 @@ export function ScrollStory() {
           .fromTo(words, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.16 }, 0.6)
           // 4. hold, so there is time to read
           .to({}, { duration: 0.22 }, 0.78);
+        // the triggers further down the page were made before this pin; put them in page order so
+        // they are measured after the pin has added its scroll length
+        ScrollTrigger.sort();
 
         return () => {
           delete html.dataset.scene;

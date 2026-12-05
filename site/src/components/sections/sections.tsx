@@ -30,7 +30,7 @@ export function Problem() {
           {t.facts.map((f, i) => {
             const [source, url, look] = factSources[i];
             return (
-              <div key={source} className={cx(s.fact, s.patch, s.rows, look)}>
+              <div key={source} className={cx(s.fact, s.patch, s.rows, look)} data-fact>
                 <b>
                   {f.big}
                   {f.small && <small>{f.small}</small>}
@@ -86,7 +86,7 @@ export function HowItWorks() {
         <h2>{t.title}</h2>
         <ol className={s.steps}>
           {t.steps.map(([title, text], i) => (
-            <li key={i} className={s.step}>
+            <li key={i} className={s.step} data-step>
               <svg viewBox="0 0 90 90" aria-hidden="true">
                 {icons[i]}
               </svg>
@@ -252,7 +252,9 @@ export function Impact() {
           <h2>{t.title}</h2>
           <div className={s.goals}>
             {t.goals.map(([n, text], i) => (
-              <div key={i} className={i === 0 ? cx(s.goal, s.mainGoal, s.patch, s.rows, goalLooks[i]) : cx(s.goal, s.patch, goalLooks[i])}>
+              <div key={i} className={i === 0 ? cx(s.goal, s.mainGoal, s.patch, s.rows, goalLooks[i]) : cx(s.goal, s.patch, goalLooks[i])}
+                data-goal
+              >
                 <b>{n}</b>
                 <p>{text}</p>
               </div>
@@ -273,8 +275,12 @@ export function Impact() {
   );
 }
 
-// TODO: add the real links before submitting
-const links = ["#", "#", "#"];
+// in the same order as copy.footer.links: pitch video, source code, pitch deck
+const links = [
+  "https://youtu.be/FBsnlLQYRI0",
+  "https://github.com/The-XENO-Studios/FloodShield",
+  "https://drive.google.com/file/d/1Cx2sakkRWRb5ynT3lLJPof9S_-VpZ7mX/view?usp=sharing",
+];
 
 export function Footer() {
   const [lang] = useLang();
@@ -301,7 +307,9 @@ export function Footer() {
           <ul>
             {t.links.map((label, i) => (
               <li key={label}>
-                <a href={links[i]}>{label}</a>
+                <a href={links[i]} target="_blank" rel="noopener noreferrer">
+                  {label}
+                </a>
               </li>
             ))}
           </ul>
