@@ -115,17 +115,17 @@ The website makes **no outside API calls**. Every file it needs is served from t
 
 **Website (`site/`)**
 
-| Library                                                                                       | Used for                                                 | Licence                           |
-| --------------------------------------------------------------------------------------------- | -------------------------------------------------------- | --------------------------------- |
-| [Next.js](https://nextjs.org)                                                                 | Web framework                                            | MIT                               |
-| [React](https://react.dev)                                                                    | User interface                                           | MIT                               |
-| [three.js](https://threejs.org)                                                               | The draggable 3D map on desktop                          | MIT                               |
+| Library                                                                                       | Used for                                                                                                                     | Licence                           |
+| --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| [Next.js](https://nextjs.org)                                                                 | Web framework                                                                                                                | MIT                               |
+| [React](https://react.dev)                                                                    | User interface                                                                                                               | MIT                               |
+| [three.js](https://threejs.org)                                                               | The draggable 3D map on desktop                                                                                              | MIT                               |
 | [GSAP](https://gsap.com) and @gsap/react                                                      | Opening animation, letter-by-letter headline (SplitText), and the scroll story where the map becomes a quilt (ScrollTrigger) | GSAP Standard "No Charge" License |
-| [Lenis](https://github.com/darkroomengineering/lenis)                                         | Smooth scrolling with the mouse wheel and on-page links  | MIT                               |
-| [Tailwind CSS](https://tailwindcss.com)                                                       | CSS setup                                                | MIT                               |
-| [TypeScript](https://www.typescriptlang.org), [ESLint](https://eslint.org), React Compiler    | Code checking and builds                                 | Apache 2.0, MIT, MIT              |
-| [sharp](https://sharp.pixelplumbing.com)                                                      | Image conversion (AVIF / WebP)                           | Apache 2.0                        |
-| [Anek Latin and Anek Bangla](https://github.com/EkType/Anek) fonts by Ek Type, via Fontsource | Text in English and Bangla                               | SIL Open Font License             |
+| [Lenis](https://github.com/darkroomengineering/lenis)                                         | Smooth scrolling with the mouse wheel and on-page links                                                                      | MIT                               |
+| [Tailwind CSS](https://tailwindcss.com)                                                       | CSS setup                                                                                                                    | MIT                               |
+| [TypeScript](https://www.typescriptlang.org), [ESLint](https://eslint.org), React Compiler    | Code checking and builds                                                                                                     | Apache 2.0, MIT, MIT              |
+| [sharp](https://sharp.pixelplumbing.com)                                                      | Image conversion (AVIF / WebP)                                                                                               | Apache 2.0                        |
+| [Anek Latin and Anek Bangla](https://github.com/EkType/Anek) fonts by Ek Type, via Fontsource | Text in English and Bangla                                                                                                   | SIL Open Font License             |
 
 **Design tools (repository root)**
 
@@ -141,6 +141,7 @@ The website makes **no outside API calls**. Every file it needs is served from t
 
 | Tool                                                    | Used for                                        | Licence               |
 | ------------------------------------------------------- | ----------------------------------------------- | --------------------- |
+| Adobe After Effects                                     | Motion Graphics and Video Editing               | Paid                  |
 | Lemo-Opuscar ink brush engine and sound tools (LemoLab) | Ink-wash scenes, plucked strings, sound effects | MIT                   |
 | video-shotcraft (Wei Yihao)                             | Motion-graphics shots, adapted                  | Apache 2.0            |
 | [Remotion](https://www.remotion.dev)                    | Rendering the video                             | Remotion License      |
