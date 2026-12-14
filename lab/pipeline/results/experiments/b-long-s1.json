@@ -1,0 +1,33 @@
+{
+  "name": "b-long-s1",
+  "group": "b-long",
+  "seed": 1,
+  "settings": {
+    "name": "b-long-s1",
+    "group": "b-long",
+    "epochs": 200,
+    "batch": 8,
+    "accum": 1,
+    "lr": 0.0005,
+    "seed": 1,
+    "decoder": "unet",
+    "encoder": "resnet34",
+    "inputs": "vv,vh",
+    "loss": "bce-dice",
+    "ema": 0.0,
+    "crop": 0,
+    "patience": 40,
+    "data": "hand",
+    "init": null,
+    "overwrite": false
+  },
+  "best_epoch": 76,
+  "epochs_run": 116,
+  "seconds": 654,
+  "valid": {
+    "iou": 0.6910035900487504,
+    "f1": 0.8172703997971161,
+    "precision": 0.8320020542652937,
+    "recall": 0.8030513542900117
+  }
+}

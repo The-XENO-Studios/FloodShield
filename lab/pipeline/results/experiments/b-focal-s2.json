@@ -1,0 +1,33 @@
+{
+  "name": "b-focal-s2",
+  "group": "b-focal",
+  "seed": 2,
+  "settings": {
+    "name": "b-focal-s2",
+    "group": "b-focal",
+    "epochs": 80,
+    "batch": 8,
+    "accum": 1,
+    "lr": 0.0005,
+    "seed": 2,
+    "decoder": "unet",
+    "encoder": "resnet34",
+    "inputs": "vv,vh",
+    "loss": "focal-dice",
+    "ema": 0.0,
+    "crop": 0,
+    "patience": 0,
+    "data": "hand",
+    "init": null,
+    "overwrite": false
+  },
+  "best_epoch": 59,
+  "epochs_run": 80,
+  "seconds": 596,
+  "valid": {
+    "iou": 0.6716048985775807,
+    "f1": 0.8035450232875838,
+    "precision": 0.842930398964572,
+    "recall": 0.7676758667733952
+  }
+}

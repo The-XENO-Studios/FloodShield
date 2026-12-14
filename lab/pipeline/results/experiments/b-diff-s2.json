@@ -1,0 +1,33 @@
+{
+  "name": "b-diff-s2",
+  "group": "b-diff",
+  "seed": 2,
+  "settings": {
+    "name": "b-diff-s2",
+    "group": "b-diff",
+    "epochs": 80,
+    "batch": 8,
+    "accum": 1,
+    "lr": 0.0005,
+    "seed": 2,
+    "decoder": "unet",
+    "encoder": "resnet34",
+    "inputs": "vv,vh,diff",
+    "loss": "bce-dice",
+    "ema": 0.0,
+    "crop": 0,
+    "patience": 0,
+    "data": "hand",
+    "init": null,
+    "overwrite": false
+  },
+  "best_epoch": 44,
+  "epochs_run": 80,
+  "seconds": 277,
+  "valid": {
+    "iou": 0.6767471068514684,
+    "f1": 0.8072142830438375,
+    "precision": 0.7880115167981764,
+    "recall": 0.8273763157682438
+  }
+}

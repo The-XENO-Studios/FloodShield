@@ -1,0 +1,34 @@
+{
+  "name": "d1-unet-effv2s-s1",
+  "group": "d1-unet-effv2s",
+  "seed": 1,
+  "settings": {
+    "name": "d1-unet-effv2s-s1",
+    "group": "d1-unet-effv2s",
+    "epochs": 80,
+    "batch": 8,
+    "accum": 1,
+    "lr": 0.0005,
+    "backbone_lr_scale": 1.0,
+    "seed": 1,
+    "decoder": "unet",
+    "encoder": "tu-tf_efficientnetv2_s.in21k_ft_in1k",
+    "inputs": "vv,vh",
+    "loss": "bce-dice",
+    "ema": 0.0,
+    "crop": 0,
+    "patience": 0,
+    "data": "hand",
+    "init": null,
+    "overwrite": false
+  },
+  "best_epoch": 39,
+  "epochs_run": 80,
+  "seconds": 407,
+  "valid": {
+    "iou": 0.6817413527975562,
+    "f1": 0.8107564836453451,
+    "precision": 0.8618396383766109,
+    "recall": 0.7653901074127625
+  }
+}

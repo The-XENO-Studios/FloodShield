@@ -1,0 +1,33 @@
+{
+  "name": "b-vv-s1",
+  "group": "b-vv",
+  "seed": 1,
+  "settings": {
+    "name": "b-vv-s1",
+    "group": "b-vv",
+    "epochs": 80,
+    "batch": 8,
+    "accum": 1,
+    "lr": 0.0005,
+    "seed": 1,
+    "decoder": "unet",
+    "encoder": "resnet34",
+    "inputs": "vv",
+    "loss": "bce-dice",
+    "ema": 0.0,
+    "crop": 0,
+    "patience": 0,
+    "data": "hand",
+    "init": null,
+    "overwrite": false
+  },
+  "best_epoch": 59,
+  "epochs_run": 80,
+  "seconds": 505,
+  "valid": {
+    "iou": 0.6290831820204893,
+    "f1": 0.7723156054441145,
+    "precision": 0.838473964187338,
+    "recall": 0.7158339480980241
+  }
+}

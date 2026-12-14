@@ -1,0 +1,34 @@
+{
+  "name": "d1-unet-r50-s1",
+  "group": "d1-unet-r50",
+  "seed": 1,
+  "settings": {
+    "name": "d1-unet-r50-s1",
+    "group": "d1-unet-r50",
+    "epochs": 80,
+    "batch": 8,
+    "accum": 1,
+    "lr": 0.0005,
+    "backbone_lr_scale": 1.0,
+    "seed": 1,
+    "decoder": "unet",
+    "encoder": "resnet50",
+    "inputs": "vv,vh",
+    "loss": "bce-dice",
+    "ema": 0.0,
+    "crop": 0,
+    "patience": 0,
+    "data": "hand",
+    "init": null,
+    "overwrite": false
+  },
+  "best_epoch": 59,
+  "epochs_run": 80,
+  "seconds": 359,
+  "valid": {
+    "iou": 0.6817027780120641,
+    "f1": 0.8107292048573566,
+    "precision": 0.8411230397657331,
+    "recall": 0.7824553178863807
+  }
+}

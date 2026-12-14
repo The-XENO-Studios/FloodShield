@@ -1,0 +1,24 @@
+{
+  "weak_chips_found": 4384,
+  "same_id_as_valid": [],
+  "same_id_as_test": [],
+  "same_id_as_bolivia_split": [],
+  "same_id_as_train (kept)": 0,
+  "bolivia_chips_dropped": 224,
+  "dropped_missing_label_file": [],
+  "kept": 4160,
+  "water_share_of_labelled_pixels": {
+    "s2": 0.1366,
+    "otsu": 0.1683
+  },
+  "kept_chips_sharing_over_1pct_ground_with": {
+    "valid": 0,
+    "test": 0,
+    "bolivia": 0
+  },
+  "kept_chips_sharing_ground_names": {
+    "valid": [],
+    "test": [],
+    "bolivia": []
+  }
+}

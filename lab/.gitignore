@@ -1,0 +1,10 @@
+# large or machine-specific: never copied into the website repo
+data/
+tools/
+pipeline/.venv/
+pipeline/runs/
+pipeline/checkpoints/
+*.log
+app/node_modules/
+app/.next/
+app/next-env.d.ts

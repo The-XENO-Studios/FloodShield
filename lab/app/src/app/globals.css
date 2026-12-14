@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: 252 246 234;
+  --ink: #57102a;
+  --heading: #8f1832;
+  --button: #b3213f;
+  --button-ink: #fff4e2;
+  --button-stitch: #ffd9c9;
+  --pin: #8f1832;
+  --pin-ring: rgb(255 255 255 / 0.65);
+  --switch: rgb(87 16 42 / 0.12);
+  --switch-on: #8f1832;
+  --switch-on-ink: #fff;
+  /* sections below the hero */
+  --soft: #7a3a4c;
+  --cloth2: #f3e8d6;
+  --cloth3: #efe1cb;
+  --seam: #d9c6ab;
+  --seam-stitch: #b3213f;
+  --flood: #2c40e8;
+  --flood-label: #2c40e8;
+  --label: #7a3a4c;
+  --t1: #d0103a;
+  --t2: #008a4e;
+  --t3: #e08a00;
+  --t4: #8a1fb0;
+  --t5: #0090a8;
+  --ta: 0.5;
+  --p1: #f6e3dc;
+  --p2: #e2efe2;
+  --p3: #f7ead2;
+  --p4: #efe1f0;
+  --p5: #dcedef;
+  --tag: #e08a00;
+  --tag-ink: #fff;
+  --tag-stitch: rgb(255 255 255 / 0.8);
+  --bank: #8f1832;
+  --bank-ink: #fff;
+  --shadow: 0 18px 40px rgb(87 16 42 / 0.12);
+  --radar: grayscale(1) contrast(1.1) brightness(1.05) sepia(0.25);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: 10 20 40;
+  --ink: #fff;
+  --heading: #fff;
+  --button: #ff9f5a;
+  --button-ink: #3b1406;
+  --button-stitch: #3b1406;
+  --pin: #fff;
+  --pin-ring: rgb(255 255 255 / 0.28);
+  --switch: rgb(255 255 255 / 0.14);
+  --switch-on: #fff;
+  --switch-on-ink: #12264d;
+  --soft: #b8c4de;
+  --cloth2: #101f3c;
+  --cloth3: #13254a;
+  --seam: #20345e;
+  --seam-stitch: #d3dcf0;
+  --flood: #3a4dff;
+  --flood-label: #9fb0ff;
+  --label: #ffd2a8;
+  --t1: #d3dcf0;
+  --t2: #d3dcf0;
+  --t3: #d3dcf0;
+  --t4: #d3dcf0;
+  --t5: #d3dcf0;
+  --ta: 0.3;
+  --p1: #622a30;
+  --p2: #25463a;
+  --p3: #574529;
+  --p4: #47303f;
+  --p5: #1c3752;
+  --tag: #ffc07a;
+  --tag-ink: #3b1406;
+  --tag-stitch: #3b1406;
+  --bank: #ff9f5a;
+  --bank-ink: #3b1406;
+  --shadow: 0 18px 44px rgb(0 0 0 / 0.4);
+  --radar: grayscale(1) contrast(1.1) brightness(0.92);
+}
+
+@theme inline {
+  --color-background: rgb(var(--bg));
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-anek), sans-serif;
+}
+
+
+/* desktop scroll scene: the hero and the quilt section share one stage (see scroll-story.tsx) */
+html[data-scene="on"] [data-scene-root] {
+  position: relative;
+  isolation: isolate;
+  background: rgb(var(--bg));
+}
+
+html[data-loading] {
+  overflow: hidden;
+  animation: loader-unlock 0s 10s forwards;
+}
+@keyframes loader-unlock {
+  to {
+    overflow: auto;
+  }
+}
+
+body {
+  background: rgb(var(--bg));
+  color: var(--ink);
+  font-family: var(--font-anek), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+:lang(bn) {
+  font-family: var(--font-anek-bangla), var(--font-anek), sans-serif;
+}

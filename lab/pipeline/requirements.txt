@@ -1,0 +1,21 @@
+﻿# Installed by setup.ps1 after PyTorch (which comes from the CUDA 12.8 index).
+numpy
+pandas
+tqdm
+matplotlib
+scikit-image
+# reading and writing GeoTIFF radar scenes
+rasterio
+pyproj
+shapely
+# finding and downloading Sentinel-1 scenes from Microsoft Planetary Computer
+pystac-client
+planetary-computer
+# U-Net with a pretrained ResNet34 encoder
+segmentation-models-pytorch
+# metrics
+scikit-learn
+pytest
+# reading official flood maps (shapefile / geodatabase)
+pyogrio
+geopandas

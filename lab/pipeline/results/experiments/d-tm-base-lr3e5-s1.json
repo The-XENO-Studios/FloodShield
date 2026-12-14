@@ -1,0 +1,33 @@
+{
+  "name": "d-tm-base-lr3e5-s1",
+  "group": "d-tm-base-lr3e5",
+  "seed": 1,
+  "settings": {
+    "name": "d-tm-base-lr3e5-s1",
+    "group": "d-tm-base-lr3e5",
+    "epochs": 40,
+    "batch": 4,
+    "accum": 2,
+    "lr": 3e-05,
+    "seed": 1,
+    "decoder": "terramind",
+    "encoder": "terramind_v1_base",
+    "inputs": "vv,vh",
+    "loss": "bce-dice",
+    "ema": 0.0,
+    "crop": 0,
+    "patience": 0,
+    "data": "hand",
+    "init": null,
+    "overwrite": false
+  },
+  "best_epoch": 21,
+  "epochs_run": 40,
+  "seconds": 759,
+  "valid": {
+    "iou": 0.6670564238614699,
+    "f1": 0.8002805595701916,
+    "precision": 0.7472543323385374,
+    "recall": 0.8614072389550763
+  }
+}

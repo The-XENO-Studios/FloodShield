@@ -1,0 +1,33 @@
+{
+  "name": "d-tm-base-s3",
+  "group": "d-tm-base",
+  "seed": 3,
+  "settings": {
+    "name": "d-tm-base-s3",
+    "group": "d-tm-base",
+    "epochs": 40,
+    "batch": 4,
+    "accum": 2,
+    "lr": 0.0001,
+    "seed": 3,
+    "decoder": "terramind",
+    "encoder": "terramind_v1_base",
+    "inputs": "vv,vh",
+    "loss": "bce-dice",
+    "ema": 0.0,
+    "crop": 0,
+    "patience": 0,
+    "data": "hand",
+    "init": null,
+    "overwrite": false
+  },
+  "best_epoch": 15,
+  "epochs_run": 40,
+  "seconds": 618,
+  "valid": {
+    "iou": 0.6988223073389045,
+    "f1": 0.8227138345429011,
+    "precision": 0.7958255698611958,
+    "recall": 0.8514825614488308
+  }
+}

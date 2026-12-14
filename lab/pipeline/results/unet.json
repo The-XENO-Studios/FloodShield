@@ -1,0 +1,27 @@
+{
+  "best_epoch": 62,
+  "valid_iou": 0.6861459538202461,
+  "seconds": 307,
+  "scores": [
+    {
+      "model": "unet-resnet34",
+      "testSet": "sen1floods11-test",
+      "iou": 0.6792765190569549,
+      "f1": 0.8090109179141285,
+      "precision": 0.8350266395263708,
+      "recall": 0.7845672856706619,
+      "accuracy": 0.9544289831534097,
+      "pixels": 20443959
+    },
+    {
+      "model": "unet-resnet34",
+      "testSet": "sen1floods11-bolivia",
+      "iou": 0.6578582557862551,
+      "f1": 0.7936242480202381,
+      "precision": 0.8482820607717697,
+      "recall": 0.745583656597352,
+      "accuracy": 0.9379585431983894,
+      "pixels": 2824434
+    }
+  ]
+}

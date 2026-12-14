@@ -1,0 +1,45 @@
+{
+  "fixed_threshold_db": -16.75,
+  "scores": [
+    {
+      "model": "threshold-vv",
+      "testSet": "sen1floods11-test",
+      "iou": 0.4641142766270861,
+      "f1": 0.6339864094437723,
+      "precision": 0.7707625066237737,
+      "recall": 0.5384376510929587,
+      "accuracy": 0.9235183850642628,
+      "pixels": 20443959
+    },
+    {
+      "model": "otsu-vv",
+      "testSet": "sen1floods11-test",
+      "iou": 0.21135313674771433,
+      "f1": 0.34895379445693775,
+      "precision": 0.22956096267706996,
+      "recall": 0.7271265141104919,
+      "accuracy": 0.666221596316056,
+      "pixels": 20443959
+    },
+    {
+      "model": "threshold-vv",
+      "testSet": "sen1floods11-bolivia",
+      "iou": 0.4409487958071628,
+      "f1": 0.6120256279615552,
+      "precision": 0.8799722747949663,
+      "recall": 0.4691669193031217,
+      "accuracy": 0.9048294277720775,
+      "pixels": 2824434
+    },
+    {
+      "model": "otsu-vv",
+      "testSet": "sen1floods11-bolivia",
+      "iou": 0.3502375750725024,
+      "f1": 0.5187791860313116,
+      "precision": 0.37823777460313274,
+      "recall": 0.8255148804716077,
+      "accuracy": 0.7549647115138821,
+      "pixels": 2824434
+    }
+  ]
+}

@@ -1,0 +1,324 @@
+{
+  "what": "Planetary Computer sentinel-1-rtc minus Sen1Floods11 S1Hand (GEE GRD), dB",
+  "split": "train only",
+  "chips": [
+    {
+      "chip": "Ghana_103272_S1Hand.tif",
+      "date": "2018-09-18",
+      "rtcItem": "S1B_IW_GRDH_1SDV_20180918T181808_20180918T181833_012773_017943_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Ghana_24858_S1Hand.tif",
+      "date": "2018-09-18",
+      "rtcItem": "S1B_IW_GRDH_1SDV_20180918T181833_20180918T181908_012773_017943_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Ghana_147015_S1Hand.tif",
+      "date": "2018-09-18",
+      "rtcItem": "S1B_IW_GRDH_1SDV_20180918T181833_20180918T181908_012773_017943_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Ghana_953791_S1Hand.tif",
+      "date": "2018-09-18",
+      "rtcItem": "S1B_IW_GRDH_1SDV_20180918T181833_20180918T181908_012773_017943_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Ghana_154838_S1Hand.tif",
+      "date": "2018-09-18",
+      "rtcItem": "S1B_IW_GRDH_1SDV_20180918T181808_20180918T181833_012773_017943_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Ghana_134751_S1Hand.tif",
+      "date": "2018-09-18",
+      "rtcItem": "S1B_IW_GRDH_1SDV_20180918T181808_20180918T181833_012773_017943_rtc",
+      "validPct": 14.4
+    },
+    {
+      "chip": "India_285297_S1Hand.tif",
+      "date": "2016-08-12",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20160812T234651_20160812T234716_012574_013B43_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "India_1072277_S1Hand.tif",
+      "date": "2016-08-12",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20160812T234651_20160812T234716_012574_013B43_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "India_324254_S1Hand.tif",
+      "date": "2016-08-12",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20160812T234651_20160812T234716_012574_013B43_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "India_177319_S1Hand.tif",
+      "date": "2016-08-12",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20160812T234651_20160812T234716_012574_013B43_rtc",
+      "validPct": 55.5
+    },
+    {
+      "chip": "India_391908_S1Hand.tif",
+      "date": "2016-08-12",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20160812T234651_20160812T234716_012574_013B43_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "India_166709_S1Hand.tif",
+      "date": "2016-08-12",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20160812T234622_20160812T234651_012574_013B43_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Nigeria_529525_S1Hand.tif",
+      "date": "2018-09-21",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20180921T175357_20180921T175422_023800_0298AE_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Nigeria_143329_S1Hand.tif",
+      "date": "2018-09-21",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20180921T175422_20180921T175447_023800_0298AE_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Nigeria_439488_S1Hand.tif",
+      "date": "2018-09-21",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20180921T175357_20180921T175422_023800_0298AE_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Nigeria_707067_S1Hand.tif",
+      "date": "2018-09-21",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20180921T175422_20180921T175447_023800_0298AE_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Nigeria_81933_S1Hand.tif",
+      "date": "2018-09-21",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20180921T175357_20180921T175422_023800_0298AE_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Nigeria_35845_S1Hand.tif",
+      "date": "2018-09-21",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20180921T175357_20180921T175422_023800_0298AE_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Pakistan_909806_S1Hand.tif",
+      "date": "2017-06-28",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20170628T011609_20170628T011634_017227_01CBD9_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Pakistan_132143_S1Hand.tif",
+      "date": "2017-06-28",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20170628T011544_20170628T011609_017227_01CBD9_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Pakistan_712873_S1Hand.tif",
+      "date": "2017-06-28",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20170628T011609_20170628T011634_017227_01CBD9_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Pakistan_35915_S1Hand.tif",
+      "date": "2017-06-28",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20170628T011634_20170628T011659_017227_01CBD9_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Pakistan_246510_S1Hand.tif",
+      "date": "2017-06-28",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20170628T011609_20170628T011634_017227_01CBD9_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Pakistan_667363_S1Hand.tif",
+      "date": "2017-06-28",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20170628T011519_20170628T011544_017227_01CBD9_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Somalia_989553_S1Hand.tif",
+      "date": "2018-05-07",
+      "rtcItem": "S1B_IW_GRDH_1SDV_20180507T151605_20180507T151630_010817_013C63_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Somalia_93023_S1Hand.tif",
+      "date": "2018-05-07",
+      "rtcItem": "S1B_IW_GRDH_1SDV_20180507T151511_20180507T151540_010817_013C63_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Somalia_371421_S1Hand.tif",
+      "date": "2018-05-07",
+      "rtcItem": "S1B_IW_GRDH_1SDV_20180507T151540_20180507T151605_010817_013C63_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Somalia_230192_S1Hand.tif",
+      "date": "2018-05-07",
+      "rtcItem": "S1B_IW_GRDH_1SDV_20180507T151511_20180507T151540_010817_013C63_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Somalia_886726_S1Hand.tif",
+      "date": "2018-05-07",
+      "rtcItem": "S1B_IW_GRDH_1SDV_20180507T151540_20180507T151605_010817_013C63_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Somalia_992457_S1Hand.tif",
+      "date": "2018-05-07",
+      "rtcItem": "S1B_IW_GRDH_1SDV_20180507T151511_20180507T151540_010817_013C63_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Spain_5923267_S1Hand.tif",
+      "date": "2019-09-17",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20190917T060222_20190917T060247_029057_034C21_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Spain_7786924_S1Hand.tif",
+      "date": "2019-09-17",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20190917T060222_20190917T060247_029057_034C21_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Spain_7856615_S1Hand.tif",
+      "date": "2019-09-17",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20190917T060222_20190917T060247_029057_034C21_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Spain_4915752_S1Hand.tif",
+      "date": "2019-09-17",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20190917T060222_20190917T060247_029057_034C21_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Spain_2472849_S1Hand.tif",
+      "date": "2019-09-17",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20190917T060222_20190917T060247_029057_034C21_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Spain_8104659_S1Hand.tif",
+      "date": "2019-09-17",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20190917T060222_20190917T060247_029057_034C21_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Sri-Lanka_152185_S1Hand.tif",
+      "date": "2017-05-30",
+      "rtcItem": "S1B_IW_GRDH_1SDV_20170530T002405_20170530T002430_005820_00A340_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Sri-Lanka_55568_S1Hand.tif",
+      "date": "2017-05-30",
+      "rtcItem": "S1B_IW_GRDH_1SDV_20170530T002430_20170530T002501_005820_00A340_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Sri-Lanka_92824_S1Hand.tif",
+      "date": "2017-05-30",
+      "rtcItem": "S1B_IW_GRDH_1SDV_20170530T002430_20170530T002501_005820_00A340_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Sri-Lanka_847275_S1Hand.tif",
+      "date": "2017-05-30",
+      "rtcItem": "S1B_IW_GRDH_1SDV_20170530T002430_20170530T002501_005820_00A340_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Sri-Lanka_845821_S1Hand.tif",
+      "date": "2017-05-30",
+      "rtcItem": "S1B_IW_GRDH_1SDV_20170530T002430_20170530T002501_005820_00A340_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "Sri-Lanka_14484_S1Hand.tif",
+      "date": "2017-05-30",
+      "rtcItem": "S1B_IW_GRDH_1SDV_20170530T002430_20170530T002501_005820_00A340_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "USA_994009_S1Hand.tif",
+      "date": "2019-05-22",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20190522T002101_20190522T002126_027333_031530_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "USA_66026_S1Hand.tif",
+      "date": "2019-05-22",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20190522T002126_20190522T002151_027333_031530_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "USA_11422_S1Hand.tif",
+      "date": "2019-05-22",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20190522T002101_20190522T002126_027333_031530_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "USA_955053_S1Hand.tif",
+      "date": "2019-05-22",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20190522T002101_20190522T002126_027333_031530_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "USA_114964_S1Hand.tif",
+      "date": "2019-05-22",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20190522T002101_20190522T002126_027333_031530_rtc",
+      "validPct": 100.0
+    },
+    {
+      "chip": "USA_693819_S1Hand.tif",
+      "date": "2019-05-22",
+      "rtcItem": "S1A_IW_GRDH_1SDV_20190522T002101_20190522T002126_027333_031530_rtc",
+      "validPct": 100.0
+    }
+  ],
+  "summary": {
+    "water-VV": {
+      "pixels": 517149,
+      "median_dB": 1.56,
+      "mean_dB": 1.78,
+      "p25_dB": 0.17,
+      "p75_dB": 3.24
+    },
+    "water-VH": {
+      "pixels": 517149,
+      "median_dB": 2.83,
+      "mean_dB": 3.59,
+      "p25_dB": 1.04,
+      "p75_dB": 5.25
+    },
+    "land-VV": {
+      "pixels": 1035330,
+      "median_dB": 1.28,
+      "mean_dB": 1.32,
+      "p25_dB": -0.1,
+      "p75_dB": 2.73
+    },
+    "land-VH": {
+      "pixels": 1035330,
+      "median_dB": 1.57,
+      "mean_dB": 1.68,
+      "p25_dB": 0.14,
+      "p75_dB": 3.11
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "b-crop256-s1",
+  "group": "b-crop256",
+  "seed": 1,
+  "settings": {
+    "name": "b-crop256-s1",
+    "group": "b-crop256",
+    "epochs": 80,
+    "batch": 8,
+    "accum": 1,
+    "lr": 0.0005,
+    "seed": 1,
+    "decoder": "unet",
+    "encoder": "resnet34",
+    "inputs": "vv,vh",
+    "loss": "bce-dice",
+    "ema": 0.0,
+    "crop": 256,
+    "patience": 0,
+    "data": "hand",
+    "init": null,
+    "overwrite": false
+  },
+  "best_epoch": 73,
+  "epochs_run": 80,
+  "seconds": 1036,
+  "valid": {
+    "iou": 0.6698475828910612,
+    "f1": 0.802285896933578,
+    "precision": 0.8407079341786425,
+    "recall": 0.767222300406148
+  }
+}

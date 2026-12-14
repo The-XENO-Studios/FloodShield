@@ -1,0 +1,33 @@
+{
+  "name": "b-ema-s2",
+  "group": "b-ema",
+  "seed": 2,
+  "settings": {
+    "name": "b-ema-s2",
+    "group": "b-ema",
+    "epochs": 80,
+    "batch": 8,
+    "accum": 1,
+    "lr": 0.0005,
+    "seed": 2,
+    "decoder": "unet",
+    "encoder": "resnet34",
+    "inputs": "vv,vh",
+    "loss": "bce-dice",
+    "ema": 0.995,
+    "crop": 0,
+    "patience": 0,
+    "data": "hand",
+    "init": null,
+    "overwrite": false
+  },
+  "best_epoch": 61,
+  "epochs_run": 80,
+  "seconds": 289,
+  "valid": {
+    "iou": 0.683349029539665,
+    "f1": 0.8118922666044324,
+    "precision": 0.8362123062613446,
+    "recall": 0.7889468744705778
+  }
+}

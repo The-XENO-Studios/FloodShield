@@ -1,0 +1,34 @@
+{
+  "name": "d1-dlv3p-r34-s1",
+  "group": "d1-dlv3p-r34",
+  "seed": 1,
+  "settings": {
+    "name": "d1-dlv3p-r34-s1",
+    "group": "d1-dlv3p-r34",
+    "epochs": 80,
+    "batch": 8,
+    "accum": 1,
+    "lr": 0.0005,
+    "backbone_lr_scale": 1.0,
+    "seed": 1,
+    "decoder": "deeplabv3plus",
+    "encoder": "resnet34",
+    "inputs": "vv,vh",
+    "loss": "bce-dice",
+    "ema": 0.0,
+    "crop": 0,
+    "patience": 0,
+    "data": "hand",
+    "init": null,
+    "overwrite": false
+  },
+  "best_epoch": 33,
+  "epochs_run": 80,
+  "seconds": 208,
+  "valid": {
+    "iou": 0.6666229155085912,
+    "f1": 0.7999684983392453,
+    "precision": 0.761744317599117,
+    "recall": 0.8422315106718071
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "b-lovasz-s1",
+  "group": "b-lovasz",
+  "seed": 1,
+  "settings": {
+    "name": "b-lovasz-s1",
+    "group": "b-lovasz",
+    "epochs": 80,
+    "batch": 8,
+    "accum": 1,
+    "lr": 0.0005,
+    "seed": 1,
+    "decoder": "unet",
+    "encoder": "resnet34",
+    "inputs": "vv,vh",
+    "loss": "bce-lovasz",
+    "ema": 0.0,
+    "crop": 0,
+    "patience": 0,
+    "data": "hand",
+    "init": null,
+    "overwrite": false
+  },
+  "best_epoch": 60,
+  "epochs_run": 80,
+  "seconds": 531,
+  "valid": {
+    "iou": 0.6831593572563703,
+    "f1": 0.8117583808225414,
+    "precision": 0.7882130075390176,
+    "recall": 0.8367537555922672
+  }
+}

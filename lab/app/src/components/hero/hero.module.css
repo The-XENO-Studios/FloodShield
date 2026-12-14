@@ -1,0 +1,876 @@
+.hero {
+  --h: max(100svh, 340px);
+  --ar: 16 / 9;
+  --focus: 0.5;
+  --stage-w: max(100vw, calc(var(--h) * var(--ar)));
+  --stage-h: calc(var(--stage-w) / (var(--ar)));
+  --stage-x: calc((100vw - var(--stage-w)) / 2);
+  --stage-y: calc((var(--h) - var(--stage-h)) * var(--focus));
+  --edge: clamp(20px, 3.34vw, 64px);
+  /* --out goes 0 to 1 as the scroll scene fades the words away (see scroll-story.tsx) */
+  --out: 0;
+  position: relative;
+  height: var(--h);
+  overflow: hidden;
+  transform-origin: 50% 35%;
+  color: var(--ink);
+}
+
+/* The map picture always fills the whole hero */
+.stage {
+  position: absolute;
+  left: var(--stage-x);
+  top: var(--stage-y);
+  width: var(--stage-w);
+  height: var(--stage-h);
+}
+.map,
+.map img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+.dry {
+  display: none;
+  opacity: 0;
+  /* the switch is drawn by flood-reveal.ts; this only holds the end state */
+}
+.dry.want,
+:global(html[data-intro="full"]) .dry {
+  display: block;
+}
+.reveal {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+.reveal[data-on="true"] {
+  visibility: visible;
+}
+.dry.shown[data-ready="true"] {
+  opacity: 1;
+}
+:global([data-theme="dark"]) .light,
+:global([data-theme="light"]) .dark {
+  display: none;
+}
+
+/* Live 3D map, desktop only. Invisible until it is dragged. */
+.live {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+.live canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hero[data-live="ready"] .live,
+.hero[data-live="on"] .live {
+  pointer-events: auto;
+  cursor: grab;
+}
+.hero[data-live="on"] .live {
+  opacity: 1;
+}
+.hero[data-live="on"] .live:active {
+  cursor: grabbing;
+}
+.haze {
+  display: none;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 34%;
+  pointer-events: none;
+  backdrop-filter: blur(5px);
+  mask-image: linear-gradient(#000 15%, transparent);
+}
+.hero[data-live="on"] .haze {
+  display: block;
+}
+
+/* Soft colour behind the words */
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 15% at 80% 100%, rgb(var(--bg) / 0.9) 38%, rgb(var(--bg) / 0.6) 66%, rgb(var(--bg) / 0) 100%),
+    linear-gradient(180deg, rgb(var(--bg) / 0.9), rgb(var(--bg) / 0) 20%),
+    linear-gradient(0deg, rgb(var(--bg) / 0.8), rgb(var(--bg) / 0) 15%),
+    radial-gradient(ellipse 70% 100% at -4% 104%, rgb(var(--bg)) 36%, rgb(var(--bg) / 0.9) 58%, rgb(var(--bg) / 0) 100%);
+}
+:global([data-theme="dark"]) .shade {
+  background:
+    radial-gradient(ellipse 46% 15% at 80% 100%, rgb(var(--bg) / 0.9) 38%, rgb(var(--bg) / 0.6) 66%, rgb(var(--bg) / 0) 100%),
+    linear-gradient(180deg, rgb(var(--bg) / 0.8), rgb(var(--bg) / 0) 17%),
+    linear-gradient(0deg, rgb(var(--bg) / 0.62), rgb(var(--bg) / 0) 13%),
+    radial-gradient(ellipse 60% 84% at -4% 104%, rgb(var(--bg) / 0.95) 26%, rgb(var(--bg) / 0.72) 54%, rgb(var(--bg) / 0) 100%);
+}
+
+/* Plots */
+.pins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.pin {
+  --px: var(--wx);
+  --py: var(--wy);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  margin: -22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translate(
+    calc(var(--stage-x) + var(--stage-w) * var(--px) / 100),
+    calc(var(--stage-y) + var(--stage-h) * var(--py) / 100)
+  );
+}
+.pin::before {
+  scale: var(--pop, 1);
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  background: var(--pin);
+  box-shadow: 0 0 0 6px var(--pin-ring);
+}
+.pin[aria-expanded="true"] {
+  z-index: 1;
+}
+.card {
+  position: absolute;
+  left: 51px;
+  top: 50%;
+  translate: 0 -50%;
+  padding: 14px 22px 10px;
+  border-radius: 8px;
+  background: #fffaf0;
+  color: #4a1226;
+  box-shadow: 0 14px 34px rgb(5 12 30 / 0.35);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  white-space: nowrap;
+  visibility: hidden;
+  pointer-events: none;
+  opacity: var(--pop, 1);
+  scale: calc(0.85 + var(--pop, 1) * 0.15);
+  transform-origin: left center;
+}
+.card b {
+  display: block;
+  font-size: 27px;
+  font-weight: 700;
+  font-stretch: 84%;
+  color: #2a39dc;
+}
+.pin[data-hidden="true"] {
+  visibility: hidden;
+}
+.pin[data-hidden="true"] .card {
+  display: none;
+}
+.pin[data-flip="true"] .card {
+  right: 51px;
+  left: auto;
+}
+.pin[aria-expanded="true"] .card,
+.pin:focus-visible .card {
+  visibility: visible;
+}
+@media (hover: hover) {
+  .pin:hover .card {
+    visibility: visible;
+  }
+}
+
+/* Top bar */
+.header {
+  --edge: clamp(20px, 3.34vw, 64px);
+  --float: 0;
+  --pad: clamp(14px, 1.6vw, 30px);
+  --side: max(14px, calc((100vw - 1180px) / 2));
+  position: fixed;
+  z-index: 50;
+  top: calc(var(--float) * 12px);
+  left: calc(var(--float) * var(--side));
+  right: calc(var(--float) * var(--side));
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.3vw, 44px);
+  padding: calc(var(--pad) - var(--float) * (var(--pad) - 8px)) calc(var(--edge) - 8px - var(--float) * (var(--edge) - 30px));
+  border-radius: calc(var(--float) * 999px);
+  background: rgb(var(--bg) / calc(var(--float) * 0.88));
+  box-shadow: 0 10px 34px rgb(0 0 0 / calc(var(--float) * 0.14));
+  backdrop-filter: blur(calc(var(--float) * 12px));
+  color: var(--ink);
+  font-size: clamp(17px, 1.1vw, 21px);
+  font-weight: 500;
+  pointer-events: none;
+}
+.header > * {
+  pointer-events: auto;
+}
+.header a,
+.lang {
+  color: inherit;
+}
+.nav a:hover,
+.lang:hover,
+.plain:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-right: auto;
+  font-size: clamp(23px, 1.56vw, 30px);
+  font-weight: 700;
+  font-stretch: 88%;
+  letter-spacing: -0.01em;
+}
+.mark {
+  flex: none;
+  width: 1.46em;
+  height: 1.46em;
+  background: url(/badge.svg) center / contain no-repeat;
+}
+/* the loader logo flies into this spot, so it stays empty until then */
+:global(html[data-loading]) .mark {
+  visibility: hidden;
+}
+.nav {
+  display: flex;
+  gap: clamp(20px, 2vw, 38px);
+}
+.nav a {
+  padding: 8px 0;
+  white-space: nowrap;
+}
+.mode {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 30px;
+  background: var(--switch);
+}
+.mode button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 38px;
+  border: 0;
+  border-radius: 24px;
+  background: none;
+  color: inherit;
+  opacity: 0.75;
+  cursor: pointer;
+}
+.mode svg {
+  width: 23px;
+  height: 23px;
+}
+:global([data-theme="light"]) .mode button:first-child,
+:global([data-theme="dark"]) .mode button:last-child {
+  background: var(--switch-on);
+  color: var(--switch-on-ink);
+  opacity: 1;
+}
+.lang {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.lang:lang(bn) {
+  font-family: var(--font-anek-label), sans-serif;
+}
+.burger {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -8px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.burger svg {
+  width: 26px;
+  height: 26px;
+}
+.menu {
+  position: fixed;
+  inset: 70px 16px auto auto;
+  min-width: 220px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 10px;
+  background: rgb(var(--bg));
+  color: var(--ink);
+  box-shadow: 0 18px 50px rgb(5 12 30 / 0.35);
+  font-size: 19px;
+  font-weight: 500;
+}
+.menu a {
+  display: block;
+  padding: 13px 0;
+}
+
+/* Words */
+.copy {
+  position: absolute;
+  left: var(--edge);
+  bottom: var(--edge);
+  width: min(860px, 50vw);
+  pointer-events: none;
+}
+.copy a {
+  pointer-events: auto;
+}
+.copy h1 {
+  margin: 0;
+  font-size: clamp(38px, min(6vw, 11vh), 116px);
+  font-weight: 700;
+  font-stretch: 78%;
+  line-height: 0.88;
+  letter-spacing: -0.022em;
+  color: var(--heading);
+  text-wrap: balance;
+}
+.copy p {
+  max-width: 27em;
+  margin-top: 1.1em;
+  font-size: clamp(17px, 1.25vw, 24px);
+  line-height: 1.38;
+  opacity: 0.92;
+  text-wrap: pretty;
+}
+.copy:lang(bn) h1 {
+  line-height: 1.12;
+  letter-spacing: 0;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin-top: clamp(18px, 1.8vw, 34px);
+  font-size: clamp(18px, 1.15vw, 22px);
+}
+.button {
+  padding: 0.86em 1.54em 0.77em;
+  border-radius: 8px;
+  background: var(--button);
+  color: var(--button-ink);
+  outline: 2px dashed var(--button-stitch);
+  outline-offset: -8px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.plain {
+  padding: 10px 0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.foot {
+  position: absolute;
+  right: var(--edge);
+  bottom: calc(var(--edge) * 0.53);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: 58vw;
+  pointer-events: none;
+}
+.time {
+  display: flex;
+  gap: clamp(20px, 1.56vw, 30px);
+  pointer-events: auto;
+}
+.time button {
+  min-height: 44px;
+  padding: 8px 0 5px;
+  border: 0;
+  border-bottom: 3px dashed transparent;
+  background: none;
+  font-size: clamp(18px, 1.15vw, 22px);
+  font-weight: 650;
+  white-space: nowrap;
+  text-shadow: 0 0 10px rgb(var(--bg)), 0 0 22px rgb(var(--bg));
+  opacity: 0.9;
+  cursor: pointer;
+}
+.time button[aria-pressed="true"] {
+  border-color: currentColor;
+  opacity: 1;
+}
+.note {
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: right;
+  text-wrap: balance;
+  opacity: 0.85;
+}
+
+.hero a:focus-visible,
+.hero button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Tablets, and any screen taller than it is wide */
+@media (max-width: 900px) {
+  .nav {
+    display: none;
+  }
+  .burger {
+    display: grid;
+  }
+  .header {
+    gap: 14px;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .hero {
+    --ar: 3 / 4;
+    --focus: 0.6;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 18px;
+    padding: 0 var(--edge) 22px;
+  }
+  .pin {
+    --px: var(--mx);
+    --py: var(--my);
+  }
+  .shade,
+  :global([data-theme="dark"]) .shade {
+    background: linear-gradient(180deg, rgb(var(--bg) / 0.85), rgb(var(--bg) / 0) 130px);
+  }
+  .copy {
+    isolation: isolate;
+  }
+  /* grows with the words, so they always sit on solid colour */
+  .copy::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -74px calc(var(--edge) * -1) -400px;
+    background: linear-gradient(180deg, rgb(var(--bg) / 0), rgb(var(--bg) / 0.86) 80px, rgb(var(--bg)) 190px);
+  }
+  .copy,
+  .foot {
+    position: relative;
+    inset: auto;
+    width: auto;
+    max-width: none;
+  }
+  .copy h1 {
+    font-size: clamp(38px, 12.4vw, 92px);
+  }
+  .copy p {
+    font-size: clamp(17px, 2.5vw, 22px);
+  }
+  .foot {
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .note {
+    text-align: left;
+  }
+}
+
+/* Phones */
+@media (max-aspect-ratio: 3/5) {
+  .hero {
+    --ar: 1080 / 2340;
+    --focus: 1;
+    gap: 12px;
+    padding-bottom: 16px;
+  }
+  .pin {
+    --px: var(--tx);
+    --py: var(--ty);
+  }
+  .card {
+    left: 40px;
+    padding: 9px 14px 6px;
+    font-size: 16px;
+  }
+  .card b {
+    font-size: 20px;
+  }
+  .mode button {
+    width: 38px;
+    height: 36px;
+  }
+  .note {
+    font-size: 12px;
+  }
+}
+
+/* Phones and tablets: only Karim's plot, with its "Payout started" card always open */
+@media (hover: none), (max-width: 900px) {
+  .pin:not(:first-child) {
+    display: none;
+  }
+  .pin:first-child .card {
+    visibility: visible;
+  }
+}
+
+/* Phones held sideways */
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .hero {
+    --focus: 1;
+  }
+  .pin:not(:first-child) {
+    display: none;
+  }
+  .shade,
+  :global([data-theme="dark"]) .shade {
+    background:
+      linear-gradient(180deg, rgb(var(--bg) / 0.85), rgb(var(--bg) / 0) 24%),
+      linear-gradient(0deg, rgb(var(--bg)) 12%, rgb(var(--bg) / 0.8) 24%, rgb(var(--bg) / 0) 42%),
+      linear-gradient(90deg, rgb(var(--bg) / 0.94) 30%, rgb(var(--bg) / 0) 58%);
+  }
+  .copy {
+    width: 44vw;
+  }
+  .copy h1 {
+    font-size: 38px;
+  }
+  .copy p {
+    margin-top: 12px;
+    font-size: 16px;
+  }
+  .card {
+    left: 36px;
+    top: auto;
+    bottom: 50%;
+    translate: none;
+    padding: 8px 13px 5px;
+    font-size: 15px;
+  }
+  .card b {
+    font-size: 19px;
+  }
+  .foot {
+    gap: 2px;
+    max-width: 46vw;
+  }
+  .note {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dry,
+  .live {
+    transition: none;
+  }
+}
+
+/* ---------- the opening ---------- */
+/* Before the script runs the words wait hidden (and on desktop the map starts dry,
+   with the pins hidden). If the script never runs, everything shows after 4 seconds. */
+:global(html[data-intro="full"]) .hero:not([data-intro]) .dry {
+  opacity: 1;
+}
+:global(html[data-intro="full"]) .hero:not([data-intro]) .pin,
+:global(html[data-intro]) .hero:not([data-intro]) :is(.copy > *, .foot) {
+  opacity: 0;
+  animation: intro-failsafe 0s 4s forwards;
+}
+@keyframes intro-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+/* room for tall letters and descenders inside each rising mask */
+.copy h1 :global(.intro-l-mask) {
+  overflow: clip !important;
+  overflow-clip-margin: 0.16em;
+}
+/* ---------- loader ---------- */
+/* Shown from the first paint until the map is ready, then the logo flies into the navbar.
+   If the script never runs, it hides itself after 10 seconds. */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  place-items: center;
+}
+:global(html[data-loading]) .loader {
+  display: grid;
+  animation: loader-failsafe 0s 10s forwards;
+}
+@keyframes loader-failsafe {
+  to {
+    visibility: hidden;
+  }
+}
+.loaderBg {
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--bg));
+}
+.loaderLogo {
+  position: relative;
+  width: clamp(96px, 12vw, 136px);
+  height: clamp(96px, 12vw, 136px);
+  overflow: visible;
+  will-change: transform;
+}
+/* the three wave lines sew themselves in, hold, and run out, one after another */
+.loaderLogo [data-wave] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: loader-sew 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.loaderLogo [data-wave]:nth-child(2) {
+  animation-delay: 0.14s;
+}
+.loaderLogo [data-wave]:nth-child(3) {
+  animation-delay: 0.28s;
+}
+@keyframes loader-sew {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  45%,
+  70% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+.loaderLogo [data-needle] {
+  animation: loader-needle 1s ease-in-out infinite alternate;
+}
+@keyframes loader-needle {
+  to {
+    translate: 0 -34px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loaderLogo [data-wave],
+  .loaderLogo [data-needle] {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+/* ---------- "drag to look around" hint (desktop with the 3D map only) ---------- */
+.hint {
+  position: absolute;
+  left: 50%;
+  /* level with the buttons, in the gap between the words and the dates */
+  bottom: calc(var(--edge) + 6px);
+  translate: -50% 0;
+  display: none;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+.hint[data-show="true"] {
+  display: flex;
+}
+/* on smaller desktops the map credit wraps narrower, so it never meets the hint */
+@media (min-aspect-ratio: 1/1) and (max-width: 1399px) {
+  .foot {
+    max-width: 37vw;
+  }
+}
+/* small laptops: centre it in the gap between the buttons and the credit */
+@media (min-aspect-ratio: 1/1) and (max-width: 1199px) {
+  .hint {
+    left: 46%;
+  }
+}
+/* wait for the opening to finish, and leave once the map has been dragged */
+:global(html[data-intro]) .hero:not([data-intro="done"]) .hint,
+.hero[data-live="on"] .hint {
+  opacity: 0;
+}
+.hintHand {
+  display: block;
+  width: 54px;
+  height: 36px;
+  overflow: visible;
+  /* a soft shadow keeps the white hand visible on the light map */
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35)) drop-shadow(0 3px 8px rgb(0 0 0 / 0.25));
+}
+/* press, drag right, drag left, let go */
+.hintCursor {
+  animation: hint-drag 2.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 80%;
+}
+@keyframes hint-drag {
+  0%,
+  12% {
+    translate: -10px 0;
+    scale: 1;
+  }
+  20% {
+    translate: -10px 0;
+    scale: 0.86;
+  }
+  48% {
+    translate: 12px 0;
+    scale: 0.86;
+  }
+  76% {
+    translate: -10px 0;
+    scale: 0.86;
+  }
+  86%,
+  100% {
+    translate: -10px 0;
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hintCursor {
+    animation: none;
+  }
+}
+
+/* ---------- scroll scene: the map becomes a round quilt (see scroll-story.tsx) ---------- */
+.mapLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  will-change: clip-path, transform;
+}
+/* the stitched rim and the quilted edge travel with the round map */
+.quiltRim,
+.quiltEdge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.quiltRim {
+  z-index: 3;
+  border: 3px dashed rgb(255 255 255 / 0.9);
+  box-shadow: inset 0 0 0 7px rgb(var(--bg) / 0.35);
+}
+.quiltEdge {
+  z-index: 2;
+  translate: 0 14px;
+  background: var(--quilt-edge, #cdb898);
+  box-shadow:
+    0 -6px 0 var(--quilt-edge-light, #e6d7bd),
+    0 28px 42px rgb(0 0 0 / 0.22);
+}
+:global([data-theme="dark"]) .quiltEdge {
+  --quilt-edge: #16264a;
+  --quilt-edge-light: #24365c;
+}
+/* the words, pins, dates and drag hint fade away together */
+/* above the map layer (z-index 3), so the 3D map never blocks the buttons */
+.copy,
+.foot,
+.pins,
+.hint {
+  z-index: 5;
+}
+.copy,
+.foot,
+.pins {
+  opacity: calc(1 - var(--out));
+  translate: 0 calc(var(--out) * -28px);
+}
+.hint {
+  opacity: calc(1 - var(--out));
+}
+.hero[data-out="true"] :is(.copy, .foot, .pins) {
+  visibility: hidden;
+}
+/* ---------- phones: once you scroll, the navbar becomes a single floating menu button ---------- */
+.menuTools {
+  display: none;
+}
+@media (max-width: 900px) {
+  .header {
+    transition:
+      background 0.3s,
+      box-shadow 0.3s;
+  }
+  .header > :not(.burger, .menu) {
+    transition: opacity 0.3s;
+  }
+  .header[data-floating] {
+    left: auto;
+    top: 12px;
+    right: 14px;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .header[data-floating] > :not(.burger, .menu) {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .header[data-floating] .burger {
+    width: 54px;
+    height: 54px;
+    margin: 0;
+    border-radius: 50%;
+    background: rgb(var(--bg) / 0.94);
+    box-shadow: 0 8px 26px rgb(0 0 0 / 0.18);
+    outline: 1.5px dashed color-mix(in srgb, var(--ink) 40%, transparent);
+    outline-offset: -6px;
+  }
+  .header[data-floating] .menu {
+    inset: 76px 14px auto auto;
+  }
+  /* the menu also holds the colour switch and the language button */
+  .menuTools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 6px;
+    padding-top: 14px;
+    border-top: 2px dashed color-mix(in srgb, var(--ink) 20%, transparent);
+  }
+  .menuTools .lang {
+    padding: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .header > * {
+    transition: none;
+  }
+}

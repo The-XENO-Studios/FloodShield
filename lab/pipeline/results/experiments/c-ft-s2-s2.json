@@ -1,0 +1,33 @@
+{
+  "name": "c-ft-s2-s2",
+  "group": "c-ft-s2",
+  "seed": 2,
+  "settings": {
+    "name": "c-ft-s2-s2",
+    "group": "c-ft-s2",
+    "epochs": 80,
+    "batch": 8,
+    "accum": 1,
+    "lr": 0.0005,
+    "seed": 2,
+    "decoder": "unet",
+    "encoder": "resnet34",
+    "inputs": "vv,vh",
+    "loss": "bce-dice",
+    "ema": 0.0,
+    "crop": 0,
+    "patience": 0,
+    "data": "hand",
+    "init": "c-pre-s2",
+    "overwrite": false
+  },
+  "best_epoch": 62,
+  "epochs_run": 80,
+  "seconds": 552,
+  "valid": {
+    "iou": 0.7018256143555679,
+    "f1": 0.8247914574036176,
+    "precision": 0.8375638059513562,
+    "recall": 0.8124027992036593
+  }
+}

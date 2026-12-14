@@ -1,0 +1,33 @@
+{
+  "name": "a-base-s3",
+  "group": "a-base",
+  "seed": 3,
+  "settings": {
+    "name": "a-base-s3",
+    "group": "a-base",
+    "epochs": 80,
+    "batch": 8,
+    "accum": 1,
+    "lr": 0.0005,
+    "seed": 3,
+    "decoder": "unet",
+    "encoder": "resnet34",
+    "inputs": "vv,vh",
+    "loss": "bce-dice",
+    "ema": 0.0,
+    "crop": 0,
+    "patience": 0,
+    "data": "hand",
+    "init": null,
+    "overwrite": false
+  },
+  "best_epoch": 52,
+  "epochs_run": 80,
+  "seconds": 275,
+  "valid": {
+    "iou": 0.6848998340144206,
+    "f1": 0.8129858169462656,
+    "precision": 0.8113435199622187,
+    "recall": 0.8146347759911008
+  }
+}
